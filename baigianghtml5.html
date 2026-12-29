@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buổi 05 — CSS Flexbox &amp; Grid (Học + Demo + Trắc nghiệm)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F8FAFC;
+    --surface: #FFFFFF;
+    --border: #E2E8F0;
+    --primary: #1E2761;
+    --primary-light: #4338CA;
+    --accent: #0891B2;
+    --danger: #DC2626;
+    --success: #16A34A;
+    --warning: #D97706;
+    --muted: #64748B;
+    --radius: 12px;
+    --shadow: 0 2px 8px rgba(30,39,97,.08);
+  }
+
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--bg);
+    color: #1E293B;
+    line-height: 1.6;
+    padding: 24px;
+  }
+
+  .container { max-width: 1200px; margin: 0 auto; }
+
+  /* ========== HEADER ========== */
+  header {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: #fff;
+    padding: clamp(24px, 5vw, 48px) clamp(20px, 4vw, 32px);
+    border-radius: var(--radius);
+    margin-bottom: 32px;
+    box-shadow: var(--shadow);
+  }
+  header h1 { font-size: clamp(1.5rem, 4vw, 2.4rem); margin-bottom: 8px; }
+  header p { opacity: .9; }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,.2);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: .85rem;
+    margin-top: 12px;
+  }
+
+  /* ========== TABS ========== */
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    padding: 10px 20px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--muted);
+    font-size: .92rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .2s ease;
+  }
+  .tab-btn:hover { border-color: var(--primary-light); color: var(--primary); }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* ========== SECTION ========== */
+  section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: clamp(18px, 3vw, 28px);
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+  }
+  section h2 {
+    font-size: clamp(1.2rem, 2.5vw, 1.4rem);
+    color: var(--primary);
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--border);
+  }
+  section h3 {
+    font-size: clamp(1rem, 2vw, 1.1rem);
+    color: var(--accent);
+    margin: 20px 0 10px;
+  }
+
+  /* ========== CODE ========== */
+  pre {
+    background: #0F172A;
+    color: #E2E8F0;
+    padding: 16px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: .88rem;
+    line-height: 1.5;
+    margin: 12px 0;
+  }
+  code { font-family: 'Consolas', 'Courier New', monospace; }
+  :not(pre) > code {
+    background: #EEF2FF;
+    color: #4338CA;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: .9em;
+  }
+
+  /* ========== TABLE ========== */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: .92rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+    text-align: left;
+  }
+  th { background: #EEF2FF; color: #1E2761; font-weight: 600; }
+  tr:nth-child(even) td { background: #F8FAFC; }
+
+  /* ========== DEMO BOX ========== */
+  .demo {
+    border: 2px dashed var(--primary-light);
+    border-radius: 8px;
+    padding: 20px;
+    margin: 16px 0;
+    background: #F5F7FF;
+  }
+  .demo-label {
+    display: inline-block;
+    background: var(--primary-light);
+    color: #fff;
+    font-size: .75rem;
+    padding: 2px 10px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+  }
+
+  /* ========== DEMO: FLEXBOX ========== */
+  .flex-demo {
+    display: flex;
+    gap: 12px;
+    padding: 16px;
+    background: #fff;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  .flex-demo .item {
+    background: var(--primary-light);
+    color: #fff;
+    padding: 16px;
+    border-radius: 6px;
+    text-align: center;
+    font-weight: 600;
+    min-width: 60px;
+  }
+
+  .flex-controls {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+    align-items: center;
+  }
+  .flex-controls label {
+    font-size: .85rem;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .flex-controls select {
+    padding: 4px 8px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: .85rem;
+  }
+
+  /* ========== DEMO: NAVBAR ========== */
+  .navbar-demo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    background: var(--primary);
+    color: #fff;
+    border-radius: 8px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .navbar-demo .logo { font-weight: 700; font-size: 1.1rem; }
+  .navbar-demo .menu {
+    display: flex;
+    gap: 24px;
+    list-style: none;
+  }
+  .navbar-demo .menu a {
+    color: #fff;
+    text-decoration: none;
+    opacity: .85;
+    transition: opacity .2s;
+  }
+  .navbar-demo .menu a:hover { opacity: 1; }
+
+  /* ========== DEMO: GRID ========== */
+  .grid-demo {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .grid-demo .cell {
+    background: linear-gradient(135deg, #C7D2FE, #A5B4FC);
+    color: #1E2761;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 600;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .grid-demo .cell.span-2 {
+    grid-column: span 2;
+    background: linear-gradient(135deg, #FDE68A, #FCD34D);
+    color: #92400E;
+  }
+
+  .grid-responsive-demo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px;
+  }
+  .grid-responsive-demo .cell {
+    background: linear-gradient(135deg, #A7F3D0, #6EE7B7);
+    color: #065F46;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 600;
+  }
+
+  /* ========== DEMO: BOOKSTORE ========== */
+  .bookstore-demo {
+    display: grid;
+    grid-template-areas:
+      "header header"
+      "sidebar main"
+      "footer footer";
+    grid-template-columns: 220px 1fr;
+    grid-template-rows: auto 1fr auto;
+    gap: 12px;
+    min-height: 400px;
+  }
+  .bookstore-demo .bs-header {
+    grid-area: header;
+    background: var(--primary);
+    color: #fff;
+    padding: 16px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+  }
+  .bookstore-demo .bs-sidebar {
+    grid-area: sidebar;
+    background: #EEF2FF;
+    padding: 16px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  .bookstore-demo .bs-sidebar h4 { color: var(--primary); margin-bottom: 8px; font-size: .95rem; }
+  .bookstore-demo .bs-sidebar ul { list-style: none; font-size: .88rem; color: var(--muted); }
+  .bookstore-demo .bs-sidebar li { padding: 4px 0; }
+  .bookstore-demo .bs-main {
+    grid-area: main;
+    background: #fff;
+    padding: 16px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  .bookstore-demo .bs-main h4 { color: var(--primary); margin-bottom: 12px; }
+  .bookstore-demo .bs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+  }
+  .bookstore-demo .bs-card {
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px;
+    text-align: center;
+    font-size: .82rem;
+  }
+  .bookstore-demo .bs-card .thumb {
+    height: 60px;
+    background: linear-gradient(135deg, #C7D2FE, #A5B4FC);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 6px;
+  }
+  .bookstore-demo .bs-footer {
+    grid-area: footer;
+    background: var(--primary);
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: .85rem;
+  }
+
+  /* ========== DEMO: DASHBOARD AREAS ========== */
+  .dashboard-demo {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    grid-template-rows: 60px 1fr 50px;
+    grid-template-areas:
+      "sidebar header"
+      "sidebar main"
+      "sidebar footer";
+    gap: 8px;
+    height: 360px;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .dashboard-demo > div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    color: #fff;
+    font-size: .9rem;
+  }
+  .dashboard-demo .d-sidebar { grid-area: sidebar; background: #1E2761; }
+  .dashboard-demo .d-header  { grid-area: header; background: #4338CA; }
+  .dashboard-demo .d-main    { grid-area: main; background: #0891B2; }
+  .dashboard-demo .d-footer  { grid-area: footer; background: #1E2761; }
+
+  /* ========== DEMO: CONTAINER QUERY ========== */
+  .cq-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .cq-container {
+    container-type: inline-size;
+    container-name: card-box;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    background: #fff;
+    resize: horizontal;
+    overflow: auto;
+    min-width: 150px;
+    max-width: 100%;
+  }
+  .cq-container .cq-label {
+    font-size: .75rem;
+    color: var(--muted);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+  }
+  .cq-card {
+    background: #EEF2FF;
+    border: 1px solid #C7D2FE;
+    border-radius: 8px;
+    padding: 12px;
+    text-align: center;
+    transition: all .25s ease;
+  }
+  .cq-card .thumb {
+    width: 100%;
+    height: 80px;
+    background: linear-gradient(135deg, #C7D2FE, #A5B4FC);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+  }
+  .cq-card h4 { font-size: .95rem; color: var(--primary); margin-bottom: 4px; }
+  .cq-card .price { color: var(--danger); font-weight: 700; font-size: .9rem; }
+
+  @container card-box (min-width: 400px) {
+    .cq-card {
+      display: flex;
+      flex-direction: row;
+      text-align: left;
+      gap: 12px;
+      align-items: center;
+    }
+    .cq-card .thumb {
+      width: 100px;
+      height: 80px;
+      margin-bottom: 0;
+      flex-shrink: 0;
+    }
+  }
+
+  /* ========== DEMO: ASPECT-RATIO ========== */
+  .aspect-demo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px;
+  }
+  .aspect-item {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .aspect-item .img-box {
+    width: 100%;
+    background: linear-gradient(135deg, #A5B4FC, #818CF8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 600;
+    font-size: .85rem;
+  }
+  .aspect-item .img-box.ar-3-2 { aspect-ratio: 3 / 2; }
+  .aspect-item .img-box.ar-1-1 { aspect-ratio: 1 / 1; }
+  .aspect-item .img-box.ar-16-9 { aspect-ratio: 16 / 9; }
+  .aspect-item .caption {
+    padding: 8px;
+    font-size: .82rem;
+    text-align: center;
+    color: var(--muted);
+  }
+
+  /* ========== QUIZ ========== */
+  .quiz-progress {
+    height: 8px;
+    background: var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .quiz-progress .fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-light), var(--accent));
+    width: 0%;
+    transition: width .3s ease;
+  }
+  .quiz-stats {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .quiz-stats .stat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: .9rem;
+    box-shadow: var(--shadow);
+  }
+  .quiz-stats .stat strong { color: var(--primary); }
+
+  .question-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    transition: border-color .3s ease;
+  }
+  .question-card.correct { border-color: var(--success); }
+  .question-card.wrong { border-color: var(--danger); }
+
+  .question-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .question-num {
+    background: var(--primary);
+    color: #fff;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: .82rem;
+    flex-shrink: 0;
+  }
+  .question-text {
+    font-weight: 600;
+    font-size: .98rem;
+    color: var(--primary);
+    padding-top: 3px;
+  }
+
+  .options { display: flex; flex-direction: column; gap: 8px; }
+  .option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all .2s ease;
+    background: #fff;
+  }
+  .option:hover { border-color: var(--primary-light); background: #F5F7FF; }
+  .option input { display: none; }
+  .option .letter {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #EEF2FF;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: .8rem;
+    flex-shrink: 0;
+  }
+  .option .text { flex: 1; font-size: .92rem; }
+
+  .option.selected {
+    border-color: var(--primary-light);
+    background: #EEF2FF;
+  }
+  .option.selected .letter {
+    background: var(--primary-light);
+    color: #fff;
+  }
+  .option.correct-answer {
+    border-color: var(--success);
+    background: #F0FDF4;
+  }
+  .option.correct-answer .letter {
+    background: var(--success);
+    color: #fff;
+  }
+  .option.wrong-answer {
+    border-color: var(--danger);
+    background: #FEF2F2;
+  }
+  .option.wrong-answer .letter {
+    background: var(--danger);
+    color: #fff;
+  }
+  .option.disabled { pointer-events: none; opacity: .85; }
+
+  .explanation {
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: .88rem;
+    display: none;
+  }
+  .explanation.show { display: block; }
+  .explanation.correct {
+    background: #F0FDF4;
+    border-left: 4px solid var(--success);
+    color: #166534;
+  }
+  .explanation.wrong {
+    background: #FEF2F2;
+    border-left: 4px solid var(--danger);
+    color: #991B1B;
+  }
+  .explanation strong { display: block; margin-bottom: 4px; }
+
+  .btn-group {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+  }
+  .btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: .95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .2s ease;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-light); }
+  .btn-secondary {
+    background: var(--surface);
+    color: var(--primary);
+    border: 1px solid var(--border);
+  }
+  .btn-secondary:hover { background: #EEF2FF; }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+
+  .result-box {
+    background: var(--surface);
+    border: 2px solid var(--primary-light);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-top: 20px;
+    text-align: center;
+    display: none;
+  }
+  .result-box.show { display: block; }
+  .result-box h2 { color: var(--primary); font-size: 1.4rem; margin-bottom: 10px; }
+  .result-score { font-size: 3rem; font-weight: 800; color: var(--primary-light); margin: 10px 0; }
+  .result-label { font-size: .92rem; color: var(--muted); }
+  .result-breakdown {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+  }
+  .result-breakdown .item { text-align: center; }
+  .result-breakdown .num { font-size: 1.4rem; font-weight: 700; }
+  .result-breakdown .num.correct { color: var(--success); }
+  .result-breakdown .num.wrong { color: var(--danger); }
+  .result-breakdown .num.skipped { color: var(--muted); }
+  .result-breakdown .lbl { font-size: .75rem; color: var(--muted); text-transform: uppercase; }
+
+  /* ========== UTILS ========== */
+  .note {
+    background: #FEF3C7;
+    border-left: 4px solid #F59E0B;
+    padding: 12px 16px;
+    border-radius: 0 6px 6px 0;
+    margin: 12px 0;
+    font-size: .92rem;
+    color: #92400E;
+  }
+  .note strong { color: #92400E; }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: .85rem;
+    margin-top: 32px;
+    padding-bottom: 40px;
+  }
+
+  @media (max-width: 768px) {
+    body { padding: 12px; }
+    .grid-demo { grid-template-columns: repeat(2, 1fr); }
+    .bookstore-demo {
+      grid-template-columns: 1fr;
+      grid-template-areas: "header" "main" "sidebar" "footer";
+    }
+    .dashboard-demo { grid-template-columns: 100px 1fr; }
+    .cq-wrapper { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 480px) {
+    .grid-demo { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ========== HEADER ========== -->
+  <header>
+    <h1>📐 CSS Flexbox &amp; Grid</h1>
+    <p>Layout hiện đại: bố cục 1 chiều với Flexbox, 2 chiều với Grid — kèm live demo &amp; trắc nghiệm</p>
+    <span class="badge">Buổi 05 · Layout Advanced</span>
+  </header>
+
+  <!-- ========== TABS ========== -->
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="learn">📖 Học lý thuyết</button>
+    <button class="tab-btn" data-tab="demo">🎮 Live Demo</button>
+    <button class="tab-btn" data-tab="quiz">📝 Trắc nghiệm</button>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TAB 1: LEARN                                                  -->
+  <!-- ============================================================ -->
+  <div class="tab-content active" id="tab-learn">
+
+    <!-- 1. FLEXBOX -->
+    <section>
+      <h2>1. Flexbox — Layout 1 chiều</h2>
+      <p>Sắp xếp phần tử linh hoạt theo 1 chiều (row hoặc column).</p>
+
+      <h3>Các thuộc tính Flexbox cốt lõi</h3>
+      <table>
+        <tr><th>Thuộc tính</th><th>Ý nghĩa</th></tr>
+        <tr><td><code>display: flex</code></td><td>Kích hoạt flexbox trên container</td></tr>
+        <tr><td><code>flex-direction</code></td><td><code>row</code> (mặc định) hoặc <code>column</code></td></tr>
+        <tr><td><code>justify-content</code></td><td>Căn theo trục chính (ngang khi row)</td></tr>
+        <tr><td><code>align-items</code></td><td>Căn theo trục phụ (dọc khi row)</td></tr>
+        <tr><td><code>flex-wrap</code></td><td>Cho phép xuống dòng khi hết chỗ</td></tr>
+        <tr><td><code>gap</code></td><td>Khoảng cách đều giữa các item</td></tr>
+      </table>
+
+      <pre><code>.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  background-color: #1E2761;
+}
+.navbar .menu {
+  display: flex;
+  gap: 24px;
+}</code></pre>
+    </section>
+
+    <!-- 2. CSS GRID -->
+    <section>
+      <h2>2. CSS Grid — Layout 2 chiều</h2>
+      <p>Bố cục 2 chiều mạnh mẽ cho toàn trang.</p>
+
+      <h3>Các thuộc tính Grid cốt lõi</h3>
+      <table>
+        <tr><th>Thuộc tính</th><th>Ý nghĩa</th></tr>
+        <tr><td><code>display: grid</code></td><td>Kích hoạt grid trên container</td></tr>
+        <tr><td><code>grid-template-columns</code></td><td>Khai báo số cột, ví dụ <code>repeat(4, 1fr)</code></td></tr>
+        <tr><td><code>gap</code></td><td>Khoảng cách đều giữa các ô grid</td></tr>
+        <tr><td><code>grid-column / grid-row</code></td><td>Chiếm nhiều cột/hàng, ví dụ <code>grid-column: span 2</code></td></tr>
+      </table>
+
+      <pre><code>.book-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+/* Responsive: co giãn theo minmax */
+.book-grid {
+  grid-template-columns:
+    repeat(auto-fit, minmax(200px, 1fr));
+}</code></pre>
+
+      <h3>Flexbox vs Grid — dùng khi nào?</h3>
+      <table>
+        <tr><th>Tiêu chí</th><th>Flexbox</th><th>CSS Grid</th></tr>
+        <tr><td>Chiều</td><td>1 chiều: hàng HOẶC cột</td><td>2 chiều: hàng VÀ cột</td></tr>
+        <tr><td>Phù hợp</td><td>Navbar, danh sách card ngang, căn giữa</td><td>Bố cục tổng thể, lưới sản phẩm</td></tr>
+        <tr><td>Kiểm soát</td><td>Kích thước item linh hoạt theo nội dung</td><td>Kiểm soát chính xác vị trí từng ô</td></tr>
+      </table>
+    </section>
+
+    <!-- 3. BÀI TẬP -->
+    <section>
+      <h2>3. Thực hành — Layout Bookstore responsive</h2>
+
+      <div class="note">
+        <strong>Bài tập lớp:</strong> Layout tổng thể bằng Grid (header, main nhiều cột, footer) — dùng <code>grid-template-columns: repeat(auto-fit, minmax(...))</code>; chi tiết component bằng Flexbox (navbar <code>justify-content: space-between</code>, card sách <code>flex column, align-items: center</code>).
+      </div>
+      <div class="note">
+        <strong>Bài tập về nhà:</strong> Responsive danh sách sách: Grid 4 cột (desktop) → 2 cột (tablet) → 1 cột (mobile). Dùng media query cơ bản: <code>@media (max-width: 768px) { ... }</code>
+      </div>
+    </section>
+
+    <!-- 4. GRID NÂNG CAO -->
+    <section>
+      <h2>4. Grid nâng cao — grid-template-areas &amp; subgrid</h2>
+
+      <h3>grid-template-areas</h3>
+      <p>Đặt tên trực quan cho từng vùng layout — code CSS đọc như một bản đồ bố cục.</p>
+
+      <pre><code>.dashboard {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  grid-template-rows: 70px 1fr 60px;
+  grid-template-areas:
+    "sidebar header"
+    "sidebar main"
+    "sidebar footer";
+  height: 100vh;
+}
+.sidebar { grid-area: sidebar; }
+.header  { grid-area: header; }
+.main    { grid-area: main; }
+.footer  { grid-area: footer; }</code></pre>
+
+      <h3>subgrid</h3>
+      <pre><code>.parent {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.child {
+  grid-column: span 2;
+  display: grid;
+  grid-template-columns: subgrid;
+}</code></pre>
+    </section>
+
+    <!-- 5. CONTAINER QUERIES -->
+    <section>
+      <h2>5. Container Queries &amp; aspect-ratio</h2>
+
+      <h3>Media Query vs Container Query</h3>
+      <table>
+        <tr><th>Tiêu chí</th><th>Media Query</th><th>Container Query</th></tr>
+        <tr><td>Đo theo</td><td>Kích thước toàn màn hình</td><td>Kích thước container cha</td></tr>
+        <tr><td>Cú pháp</td><td><code>@media (max-width: 768px)</code></td><td><code>@container (min-width: 400px)</code></td></tr>
+        <tr><td>Hạn chế</td><td>Không biết component nằm trong khung to/nhỏ</td><td>Component tự thích ứng</td></tr>
+      </table>
+
+      <pre><code>.book-grid {
+  container-type: inline-size;
+  container-name: book-grid;
+}
+@container book-grid (min-width: 500px) {
+  .book-card {
+    display: flex;
+    flex-direction: row;
+    text-align: left;
+  }
+}
+.book-card img {
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}</code></pre>
+    </section>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TAB 2: DEMO                                                   -->
+  <!-- ============================================================ -->
+  <div class="tab-content" id="tab-demo">
+
+    <!-- FLEXBOX DEMO -->
+    <section>
+      <h2>🎮 Demo — Flexbox tương tác</h2>
+      <div class="demo">
+        <span class="demo-label">Chọn thuộc tính để thấy layout thay đổi</span>
+        <div class="flex-controls">
+          <label>justify-content:
+            <select id="jc-select">
+              <option value="flex-start">flex-start</option>
+              <option value="center">center</option>
+              <option value="flex-end">flex-end</option>
+              <option value="space-between">space-between</option>
+              <option value="space-around">space-around</option>
+              <option value="space-evenly">space-evenly</option>
+            </select>
+          </label>
+          <label>align-items:
+            <select id="ai-select">
+              <option value="stretch">stretch</option>
+              <option value="flex-start">flex-start</option>
+              <option value="center">center</option>
+              <option value="flex-end">flex-end</option>
+            </select>
+          </label>
+          <label>flex-direction:
+            <select id="fd-select">
+              <option value="row">row</option>
+              <option value="column">column</option>
+            </select>
+          </label>
+        </div>
+        <div class="flex-demo" id="flex-demo">
+          <div class="item">1</div>
+          <div class="item">2</div>
+          <div class="item">3</div>
+          <div class="item">4</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NAVBAR DEMO -->
+    <section>
+      <h2>🎮 Demo — Navbar bằng Flexbox</h2>
+      <div class="demo">
+        <span class="demo-label">Hover menu để thấy hiệu ứng</span>
+        <div class="navbar-demo">
+          <div class="logo">📚 Bookstore</div>
+          <ul class="menu">
+            <li><a href="#">Trang chủ</a></li>
+            <li><a href="#">Sản phẩm</a></li>
+            <li><a href="#">Giỏ hàng</a></li>
+            <li><a href="#">Liên hệ</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRID DEMO -->
+    <section>
+      <h2>🎮 Demo — Grid 4 cột + span 2</h2>
+      <div class="demo">
+        <span class="demo-label">Ô vàng chiếm 2 cột nhờ grid-column: span 2</span>
+        <div class="grid-demo">
+          <div class="cell">1</div>
+          <div class="cell">2</div>
+          <div class="cell">3</div>
+          <div class="cell">4</div>
+          <div class="cell span-2">span 2 cột</div>
+          <div class="cell">6</div>
+          <div class="cell">7</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRID RESPONSIVE -->
+    <section>
+      <h2>🎮 Demo — Grid responsive auto-fit + minmax</h2>
+      <div class="demo">
+        <span class="demo-label">Thu nhỏ / phóng to cửa sổ để thấy số cột thay đổi</span>
+        <div class="grid-responsive-demo">
+          <div class="cell">Sách 1</div>
+          <div class="cell">Sách 2</div>
+          <div class="cell">Sách 3</div>
+          <div class="cell">Sách 4</div>
+          <div class="cell">Sách 5</div>
+          <div class="cell">Sách 6</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOKSTORE LAYOUT -->
+    <section>
+      <h2>🎮 Demo — Bookstore Layout (Grid Areas)</h2>
+      <div class="demo">
+        <span class="demo-label">Header / Sidebar / Main / Footer</span>
+        <div class="bookstore-demo">
+          <div class="bs-header">📚 Bookstore Header</div>
+          <div class="bs-sidebar">
+            <h4>Danh mục</h4>
+            <ul>
+              <li>▸ Sách lập trình</li>
+              <li>▸ Sách thiếu nhi</li>
+              <li>▸ Sách kỹ năng</li>
+              <li>▸ Sách văn học</li>
+            </ul>
+          </div>
+          <div class="bs-main">
+            <h4>Sản phẩm nổi bật</h4>
+            <div class="bs-grid">
+              <div class="bs-card"><div class="thumb">📘</div>JavaScript</div>
+              <div class="bs-card"><div class="thumb">📗</div>HTML &amp; CSS</div>
+              <div class="bs-card"><div class="thumb">📙</div>React</div>
+              <div class="bs-card"><div class="thumb">📕</div>Node.js</div>
+              <div class="bs-card"><div class="thumb">📓</div>Python</div>
+              <div class="bs-card"><div class="thumb">📔</div>Docker</div>
+            </div>
+          </div>
+          <div class="bs-footer">© 2025 Bookstore — Layout bằng CSS Grid</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DASHBOARD AREAS -->
+    <section>
+      <h2>🎮 Demo — Dashboard grid-template-areas</h2>
+      <div class="demo">
+        <span class="demo-label">Sidebar cố định bên trái, header/main/footer bên phải</span>
+        <div class="dashboard-demo">
+          <div class="d-sidebar">Sidebar</div>
+          <div class="d-header">Header</div>
+          <div class="d-main">Main Content</div>
+          <div class="d-footer">Footer</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTAINER QUERY -->
+    <section>
+      <h2>🎮 Demo — Container Query</h2>
+      <div class="demo">
+        <span class="demo-label">Kéo góc dưới-phải của mỗi khung để đổi kích thước</span>
+        <div class="cq-wrapper">
+          <div class="cq-container">
+            <div class="cq-label">Container hẹp → card dọc</div>
+            <div class="cq-card">
+              <div class="thumb">📘</div>
+              <div>
+                <h4>JavaScript hiện đại</h4>
+                <div class="price">180.000đ</div>
+              </div>
+            </div>
+          </div>
+          <div class="cq-container" style="min-width: 420px;">
+            <div class="cq-label">Container rộng → card ngang</div>
+            <div class="cq-card">
+              <div class="thumb">📗</div>
+              <div>
+                <h4>HTML &amp; CSS</h4>
+                <div class="price">150.000đ</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ASPECT RATIO -->
+    <section>
+      <h2>🎮 Demo — aspect-ratio</h2>
+      <div class="demo">
+        <span class="demo-label">Giữ tỉ lệ ảnh không cần biết chiều cao</span>
+        <div class="aspect-demo">
+          <div class="aspect-item">
+            <div class="img-box ar-3-2">3 / 2</div>
+            <div class="caption">aspect-ratio: 3 / 2</div>
+          </div>
+          <div class="aspect-item">
+            <div class="img-box ar-1-1">1 / 1</div>
+            <div class="caption">aspect-ratio: 1 / 1</div>
+          </div>
+          <div class="aspect-item">
+            <div class="img-box ar-16-9">16 / 9</div>
+            <div class="caption">aspect-ratio: 16 / 9</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TAB 3: QUIZ                                                   -->
+  <!-- ============================================================ -->
+  <div class="tab-content" id="tab-quiz">
+    <section>
+      <h2>📝 Trắc nghiệm — Buổi 05: Flexbox &amp; Grid</h2>
+
+      <div class="quiz-progress">
+        <div class="fill" id="quiz-fill"></div>
+      </div>
+
+      <div class="quiz-stats">
+        <div class="stat">Đã làm: <strong id="stat-done">0</strong> / <strong id="stat-total">0</strong></div>
+        <div class="stat">Đúng: <strong id="stat-correct" style="color: var(--success);">0</strong></div>
+        <div class="stat">Sai: <strong id="stat-wrong" style="color: var(--danger);">0</strong></div>
+      </div>
+
+      <div id="questions-container"></div>
+
+      <div class="btn-group">
+        <button class="btn btn-primary" id="submit-btn">✅ Nộp bài</button>
+        <button class="btn btn-secondary" id="reset-btn">🔄 Làm lại</button>
+      </div>
+
+      <div class="result-box" id="result-box">
+        <h2>🎉 Kết quả</h2>
+        <div class="result-score" id="result-score">0%</div>
+        <div class="result-label" id="result-label">0 / 0 câu đúng</div>
+        <div class="result-breakdown">
+          <div class="item">
+            <div class="num correct" id="result-correct">0</div>
+            <div class="lbl">Đúng</div>
+          </div>
+          <div class="item">
+            <div class="num wrong" id="result-wrong">0</div>
+            <div class="lbl">Sai</div>
+          </div>
+          <div class="item">
+            <div class="num skipped" id="result-skipped">0</div>
+            <div class="lbl">Bỏ qua</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    Industrial University of Ho Chi Minh City · Buổi 05 — Flexbox &amp; Grid · Học + Demo + Trắc nghiệm
+  </footer>
+</div>
+
+<script>
+  // ========== TABS ==========
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // ========== FLEXBOX DEMO ==========
+  const flexDemo = document.getElementById('flex-demo');
+  const jcSelect = document.getElementById('jc-select');
+  const aiSelect = document.getElementById('ai-select');
+  const fdSelect = document.getElementById('fd-select');
+
+  function updateFlex() {
+    flexDemo.style.justifyContent = jcSelect.value;
+    flexDemo.style.alignItems = aiSelect.value;
+    flexDemo.style.flexDirection = fdSelect.value;
+    if (fdSelect.value === 'column') {
+      flexDemo.style.height = '260px';
+      if (aiSelect.value === 'stretch') flexDemo.style.alignItems = 'stretch';
+    } else {
+      flexDemo.style.height = 'auto';
+    }
+  }
+  jcSelect.addEventListener('change', updateFlex);
+  aiSelect.addEventListener('change', updateFlex);
+  fdSelect.addEventListener('change', updateFlex);
+  updateFlex();
+
+  // ========== QUIZ ==========
+  const questions = [
+    {
+      question: "Thuộc tính nào căn các item theo trục chính (ngang khi flex-direction: row)?",
+      options: ["align-items", "justify-content", "align-content", "flex-wrap"],
+      answer: 1,
+      explanation: "justify-content căn theo trục chính (main axis). align-items căn theo trục phụ (cross axis)."
+    },
+    {
+      question: "Navbar với logo bên trái, menu bên phải dùng thuộc tính nào?",
+      options: ["justify-content: center", "justify-content: space-between", "align-items: center", "flex-direction: column"],
+      answer: 1,
+      explanation: "justify-content: space-between đẩy logo sang trái, menu sang phải — khoảng trống ở giữa."
+    },
+    {
+      question: "gap trong flexbox/grid có tác dụng gì?",
+      options: ["Tạo khoảng cách đều giữa các item", "Tạo khoảng cách giữa container và item", "Căn giữa các item", "Xuống dòng các item"],
+      answer: 0,
+      explanation: "gap tạo khoảng cách đều giữa các item, không cần margin thủ công — hoạt động cả trong Flexbox và Grid."
+    },
+    {
+      question: "grid-template-columns: repeat(4, 1fr) tạo ra?",
+      options: ["4 cột có độ rộng bằng nhau", "4 hàng có độ cao bằng nhau", "4 cột mỗi cột 1px", "4 cột mỗi cột 4px"],
+      answer: 0,
+      explanation: "repeat(4, 1fr) = 4 cột, mỗi cột chiếm 1 phần bằng nhau (1 fraction) của không gian còn lại."
+    },
+    {
+      question: "Cách nào tạo lưới sản phẩm responsive tự động?",
+      options: [
+        "grid-template-columns: repeat(4, 1fr)",
+        "grid-template-columns: repeat(auto-fit, minmax(200px, 1fr))",
+        "display: flex; flex-wrap: wrap;",
+        "grid-template-columns: 200px 200px 200px 200px"
+      ],
+      answer: 1,
+      explanation: "repeat(auto-fit, minmax(200px, 1fr)) tự động tính số cột dựa trên chiều rộng container — mỗi cột tối thiểu 200px."
+    },
+    {
+      question: "grid-column: span 2 có tác dụng gì?",
+      options: ["Phần tử chiếm 2 cột", "Phần tử chiếm 2 hàng", "Phần tử cách cột 2", "Phần tử bắt đầu từ cột 2"],
+      answer: 0,
+      explanation: "grid-column: span 2 cho phần tử chiếm 2 cột. grid-row: span 2 chiếm 2 hàng."
+    },
+    {
+      question: "Cách khai báo grid-template-areas đúng?",
+      options: [
+        "grid-template-areas: \"header header\" \"sidebar main\";",
+        "grid-template-areas: header header / sidebar main;",
+        "grid-template-areas: [header] [sidebar];",
+        "grid-template-areas: header, sidebar, main;"
+      ],
+      answer: 0,
+      explanation: "grid-template-areas dùng chuỗi trong ngoặc kép, mỗi chuỗi là 1 hàng, các tên cách nhau bởi khoảng trắng."
+    },
+    {
+      question: "Container Query khác Media Query ở điểm nào?",
+      options: [
+        "Container Query đo theo kích thước màn hình",
+        "Container Query đo theo kích thước container cha",
+        "Container Query chỉ dùng cho ảnh",
+        "Container Query không hỗ trợ min-width"
+      ],
+      answer: 1,
+      explanation: "Container Query đo theo kích thước container cha — component tự thích ứng dù đặt ở sidebar hẹp hay main rộng."
+    },
+    {
+      question: "aspect-ratio: 3 / 2 có tác dụng gì?",
+      options: [
+        "Giữ tỉ lệ khung 3:2 mà không cần biết chiều cao cụ thể",
+        "Đặt chiều rộng 3px, chiều cao 2px",
+        "Chia khung thành 3 cột 2 hàng",
+        "Xoay ảnh 3/2 độ"
+      ],
+      answer: 0,
+      explanation: "aspect-ratio giữ tỉ lệ khung theo tỉ lệ cho trước — kết hợp object-fit: cover để ảnh không méo."
+    },
+    {
+      question: "Khi nào nên dùng Grid thay vì Flexbox?",
+      options: [
+        "Layout 1 chiều: hàng HOẶC cột",
+        "Layout 2 chiều: hàng VÀ cột cùng lúc",
+        "Căn giữa nội dung",
+        "Navbar đơn giản"
+      ],
+      answer: 1,
+      explanation: "Grid mạnh về layout 2 chiều (hàng + cột). Flexbox phù hợp layout 1 chiều (navbar, danh sách ngang, căn giữa)."
+    },
+    {
+      question: "subgrid dùng để làm gì?",
+      options: [
+        "Tạo lưới con độc lập",
+        "Cho phần tử con kế thừa lưới của cha",
+        "Xóa lưới của cha",
+        "Tạo lưới chỉ có 1 cột"
+      ],
+      answer: 1,
+      explanation: "grid-template-columns: subgrid cho phần tử con kế thừa lưới của cha — giúp các card con thẳng hàng."
+    },
+    {
+      question: "Media query nào thường dùng để responsive tablet?",
+      options: [
+        "@media (max-width: 768px)",
+        "@media (min-width: 2000px)",
+        "@media (orientation: landscape)",
+        "@media print"
+      ],
+      answer: 0,
+      explanation: "@media (max-width: 768px) áp dụng CSS khi màn hình rộng tối đa 768px — thường dùng cho tablet/mobile."
+    }
+  ];
+
+  let userAnswers = {};
+  let submitted = false;
+
+  const container = document.getElementById('questions-container');
+  const quizFill = document.getElementById('quiz-fill');
+  const statDone = document.getElementById('stat-done');
+  const statTotal = document.getElementById('stat-total');
+  const statCorrect = document.getElementById('stat-correct');
+  const statWrong = document.getElementById('stat-wrong');
+  const submitBtn = document.getElementById('submit-btn');
+  const resetBtn = document.getElementById('reset-btn');
+  const resultBox = document.getElementById('result-box');
+
+  function renderQuestions() {
+    container.innerHTML = '';
+    const letters = ['A', 'B', 'C', 'D'];
+
+    questions.forEach((q, index) => {
+      const card = document.createElement('div');
+      card.className = 'question-card';
+      card.dataset.id = index;
+
+      const optionsHTML = q.options.map((opt, i) => `
+        <label class="option" data-option="${i}">
+          <input type="radio" name="q${index}" value="${i}">
+          <span class="letter">${letters[i]}</span>
+          <span class="text">${opt}</span>
+        </label>
+      `).join('');
+
+      card.innerHTML = `
+        <div class="question-header">
+          <div class="question-num">${index + 1}</div>
+          <div class="question-text">${q.question}</div>
+        </div>
+        <div class="options">${optionsHTML}</div>
+        <div class="explanation" id="exp-${index}"></div>
+      `;
+
+      container.appendChild(card);
+
+      card.querySelectorAll('.option').forEach(optEl => {
+        optEl.addEventListener('click', () => {
+          if (submitted) return;
+          const optIndex = parseInt(optEl.dataset.option);
+          userAnswers[index] = optIndex;
+          card.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+          optEl.classList.add('selected');
+          updateStats();
+        });
+      });
+    });
+
+    updateStats();
+  }
+
+  function updateStats() {
+    const total = questions.length;
+    const done = Object.keys(userAnswers).length;
+    statDone.textContent = done;
+    statTotal.textContent = total;
+    quizFill.style.width = total ? (done / total * 100) + '%' : '0%';
+
+    if (submitted) {
+      let correct = 0, wrong = 0;
+      questions.forEach((q, i) => {
+        if (userAnswers[i] === undefined) return;
+        if (userAnswers[i] === q.answer) correct++;
+        else wrong++;
+      });
+      statCorrect.textContent = correct;
+      statWrong.textContent = wrong;
+    } else {
+      statCorrect.textContent = 0;
+      statWrong.textContent = 0;
+    }
+  }
+
+  function submitQuiz() {
+    if (submitted) return;
+    submitted = true;
+
+    let correct = 0, wrong = 0, skipped = 0;
+    const letters = ['A', 'B', 'C', 'D'];
+
+    questions.forEach((q, i) => {
+      const card = container.querySelector(`.question-card[data-id="${i}"]`);
+      const expEl = document.getElementById(`exp-${i}`);
+      const userAns = userAnswers[i];
+
+      card.querySelectorAll('.option').forEach(optEl => {
+        optEl.classList.add('disabled');
+        const optIndex = parseInt(optEl.dataset.option);
+        if (optIndex === q.answer) optEl.classList.add('correct-answer');
+        else if (optIndex === userAns && userAns !== q.answer) optEl.classList.add('wrong-answer');
+      });
+
+      if (userAns === undefined) {
+        skipped++;
+        card.classList.add('wrong');
+        expEl.className = 'explanation show wrong';
+        expEl.innerHTML = `<strong>⚠️ Bạn chưa trả lời.</strong> Đáp án đúng: <b>${letters[q.answer]}</b>. ${q.explanation}`;
+      } else if (userAns === q.answer) {
+        correct++;
+        card.classList.add('correct');
+        expEl.className = 'explanation show correct';
+        expEl.innerHTML = `<strong>✅ Chính xác!</strong> ${q.explanation}`;
+      } else {
+        wrong++;
+        card.classList.add('wrong');
+        expEl.className = 'explanation show wrong';
+        expEl.innerHTML = `<strong>❌ Sai rồi.</strong> Đáp án đúng: <b>${letters[q.answer]}</b>. ${q.explanation}`;
+      }
+    });
+
+    resultBox.classList.add('show');
+    const score = questions.length ? Math.round(correct / questions.length * 100) : 0;
+    document.getElementById('result-score').textContent = score + '%';
+    document.getElementById('result-label').textContent = `${correct} / ${questions.length} câu đúng`;
+    document.getElementById('result-correct').textContent = correct;
+    document.getElementById('result-wrong').textContent = wrong;
+    document.getElementById('result-skipped').textContent = skipped;
+
+    updateStats();
+    submitBtn.disabled = true;
+    resultBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function resetQuiz() {
+    userAnswers = {};
+    submitted = false;
+    submitBtn.disabled = false;
+    resultBox.classList.remove('show');
+    renderQuestions();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  submitBtn.addEventListener('click', submitQuiz);
+  resetBtn.addEventListener('click', resetQuiz);
+
+  renderQuestions();
+</script>
+</body>
+</html>

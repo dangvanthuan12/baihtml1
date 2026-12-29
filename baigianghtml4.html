@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buổi 04 — CSS Nâng cao: Functions, Animation, BEM & Dark Mode</title>
+<style>
+  /* ========== THEME VARIABLES ========== */
+  :root {
+    --bg: #F5F7FF;
+    --text: #1E2761;
+    --surface: #FFFFFF;
+    --border: #E2E8F0;
+    --primary: #1E2761;
+    --primary-light: #4338CA;
+    --accent: #0891B2;
+    --danger: #DC2626;
+    --success: #16A34A;
+    --muted: #64748B;
+    --shadow: 0 2px 8px rgba(30,39,97,.08);
+    --radius: 12px;
+    --card-bg: #FFFFFF;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0F1330;
+    --text: #E2E8F0;
+    --surface: #1A1F3D;
+    --border: #2D3561;
+    --primary: #818CF8;
+    --primary-light: #6366F1;
+    --accent: #22D3EE;
+    --danger: #F87171;
+    --success: #4ADE80;
+    --muted: #94A3B8;
+    --shadow: 0 2px 8px rgba(0,0,0,.4);
+    --card-bg: #1E2761;
+  }
+
+  /* ========== RESET & BASE ========== */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 24px;
+    transition: background .3s ease, color .3s ease;
+  }
+
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  /* ========== HEADER ========== */
+  header {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: #fff;
+    padding: clamp(24px, 5vw, 48px) clamp(20px, 4vw, 32px);
+    border-radius: var(--radius);
+    margin-bottom: 32px;
+    box-shadow: var(--shadow);
+    position: relative;
+  }
+  header h1 {
+    font-size: clamp(1.5rem, 4vw, 2.4rem);
+    margin-bottom: 8px;
+  }
+  header p { opacity: .9; font-size: clamp(.9rem, 2vw, 1rem); }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,.2);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: .85rem;
+    margin-top: 12px;
+  }
+
+  /* ========== THEME TOGGLE ========== */
+  .theme-toggle {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 100;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-size: .9rem;
+    box-shadow: var(--shadow);
+    transition: transform .2s ease, background .2s ease;
+  }
+  .theme-toggle:hover {
+    transform: translateY(-2px);
+  }
+
+  /* ========== SECTION ========== */
+  section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: clamp(18px, 3vw, 28px);
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+    transition: background .3s ease, border-color .3s ease;
+  }
+  section h2 {
+    font-size: clamp(1.2rem, 2.5vw, 1.4rem);
+    color: var(--primary);
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--border);
+  }
+  section h3 {
+    font-size: clamp(1rem, 2vw, 1.1rem);
+    color: var(--accent);
+    margin: 20px 0 10px;
+  }
+
+  /* ========== CODE ========== */
+  pre {
+    background: #0F172A;
+    color: #E2E8F0;
+    padding: 16px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: .88rem;
+    line-height: 1.5;
+    margin: 12px 0;
+  }
+  code { font-family: 'Consolas', 'Courier New', monospace; }
+  :not(pre) > code {
+    background: #EEF2FF;
+    color: #4338CA;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: .9em;
+  }
+  [data-theme="dark"] :not(pre) > code {
+    background: #2D3561;
+    color: #A5B4FC;
+  }
+
+  /* ========== TABLE ========== */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: .92rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+    text-align: left;
+  }
+  th { background: #EEF2FF; color: #1E2761; font-weight: 600; }
+  [data-theme="dark"] th { background: #2D3561; color: #E2E8F0; }
+  tr:nth-child(even) td { background: rgba(0,0,0,.02); }
+  [data-theme="dark"] tr:nth-child(even) td { background: rgba(255,255,255,.03); }
+
+  /* ========== DEMO BOX ========== */
+  .demo {
+    border: 2px dashed var(--primary-light);
+    border-radius: 8px;
+    padding: 20px;
+    margin: 16px 0;
+    background: rgba(99,102,241,.05);
+  }
+  .demo-label {
+    display: inline-block;
+    background: var(--primary-light);
+    color: #fff;
+    font-size: .75rem;
+    padding: 2px 10px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+  }
+
+  /* ========== DEMO: CALC / CLAMP ========== */
+  .clamp-demo {
+    border: 1px solid var(--border);
+    padding: 16px;
+    border-radius: 8px;
+    background: var(--card-bg);
+  }
+  .clamp-demo h4 {
+    font-size: clamp(16px, 3vw, 28px);
+    color: var(--primary);
+    margin-bottom: 8px;
+  }
+  .clamp-demo p {
+    font-size: clamp(12px, 1.8vw, 16px);
+    color: var(--muted);
+  }
+
+  .calc-bar {
+    width: calc(100% - 40px);
+    margin: 12px 20px;
+    height: 40px;
+    background: linear-gradient(90deg, var(--primary-light), var(--accent));
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 600;
+    font-size: .9rem;
+  }
+
+  /* ========== DEMO: TRANSITION CARD ========== */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-top: 12px;
+  }
+  .book-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    cursor: pointer;
+  }
+  .book-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(30,39,97,.18);
+    border-color: var(--primary-light);
+  }
+  .book-card .thumb {
+    height: 100px;
+    background: linear-gradient(135deg, #C7D2FE, #A5B4FC);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+  }
+  .book-card h4 { font-size: .95rem; margin-bottom: 4px; }
+  .book-card .price { color: var(--danger); font-weight: 700; }
+
+  /* ========== DEMO: ANIMATION POP ========== */
+  @keyframes pop {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.3); }
+    100% { transform: scale(1); }
+  }
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-12px); }
+  }
+
+  .cart-btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: .95rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background .2s ease, transform .2s ease;
+  }
+  .cart-btn:hover { background: var(--primary-light); transform: translateY(-2px); }
+  .cart-icon { display: inline-block; font-size: 1.2rem; }
+  .cart-icon.added { animation: pop .35s ease; }
+
+  .spinner {
+    width: 36px; height: 36px;
+    border: 4px solid var(--border);
+    border-top-color: var(--primary-light);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+  .bouncer {
+    display: inline-block;
+    font-size: 2rem;
+    animation: bounce 1s ease-in-out infinite;
+  }
+
+  /* ========== DEMO: BEM ========== */
+  .bem-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+  /* Block */
+  .bem-card {
+    border: 1px solid var(--border);
+    padding: 16px;
+    border-radius: 10px;
+    background: var(--card-bg);
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .bem-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+
+  /* Element */
+  .bem-card__title { font-size: 15px; font-weight: bold; margin-bottom: 4px; }
+  .bem-card__price { color: var(--accent); font-weight: 600; }
+
+  /* Modifier */
+  .bem-card--featured {
+    border-color: #22D3EE;
+    box-shadow: 0 0 0 2px #22D3EE;
+  }
+  .bem-card__price--discount {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+
+  /* ========== UTILS ========== */
+  .note {
+    background: #FEF3C7;
+    border-left: 4px solid #F59E0B;
+    padding: 12px 16px;
+    border-radius: 0 6px 6px 0;
+    margin: 12px 0;
+    font-size: .92rem;
+    color: #92400E;
+  }
+  [data-theme="dark"] .note {
+    background: #3B2F0B;
+    color: #FCD34D;
+  }
+  .note strong { color: #92400E; }
+  [data-theme="dark"] .note strong { color: #FCD34D; }
+
+  .flex { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: .85rem;
+    margin-top: 32px;
+    padding-bottom: 40px;
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 12px; }
+    .theme-toggle { top: 8px; right: 8px; padding: 6px 12px; font-size: .8rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== THEME TOGGLE ========== -->
+<button class="theme-toggle" id="theme-toggle" aria-label="Đổi theme sáng/tối">
+  🌙 Dark Mode
+</button>
+
+<div class="container">
+
+  <!-- ========== HEADER ========== -->
+  <header>
+    <h1>🎬 CSS Nâng cao: Functions &amp; Animation</h1>
+    <p>calc(), clamp(), Transition và Animation chuyên nghiệp — kèm BEM &amp; Dark Mode</p>
+    <span class="badge">Buổi 04 · CSS Advanced</span>
+  </header>
+
+  <!-- ========== 1. CSS FUNCTIONS ========== -->
+  <section>
+    <h2>1. CSS Functions nâng cao</h2>
+    <p>Tính toán động ngay trong CSS, không cần JavaScript.</p>
+
+    <div class="demo">
+      <span class="demo-label">Live Demo — calc()</span>
+      <p>Thanh dưới đây rộng <code>calc(100% - 40px)</code> — luôn cách 2 bên 20px.</p>
+      <div class="calc-bar">width: calc(100% - 40px)</div>
+    </div>
+
+    <pre><code>/* calc() — trộn đơn vị */
+width: calc(100% - 40px);
+padding: calc(1rem + 2vw);
+
+/* clamp(min, lý tưởng, max) */
+font-size: clamp(16px, 2vw, 24px);
+
+/* min() / max() */
+width: min(90%, 600px);</code></pre>
+
+    <h3>Responsive typography với clamp()</h3>
+    <div class="demo">
+      <span class="demo-label">Live Demo — Thu nhỏ / phóng to cửa sổ để thấy chữ co giãn</span>
+      <div class="clamp-demo">
+        <h4>Tiêu đề: clamp(16px, 3vw, 28px)</h4>
+        <p>Đoạn văn: clamp(12px, 1.8vw, 16px) — tự co giãn mượt mà, không cần media query.</p>
+      </div>
+    </div>
+
+    <pre><code>h1 {
+  font-size: clamp(24px, 5vw, 48px);
+}
+.container {
+  width: min(90%, 1200px);
+  margin: 0 auto;
+  padding: calc(1rem + 2vw);
+}</code></pre>
+
+    <div class="note">
+      <strong>Ghi nhớ:</strong> <code>clamp(min, giá trị lý tưởng theo vw, max)</code> giúp chữ co giãn mượt mà, không cần nhiều <code>@media</code> cho font-size.
+    </div>
+  </section>
+
+  <!-- ========== 2. TRANSITION & ANIMATION ========== -->
+  <section>
+    <h2>2. Transition &amp; Animation</h2>
+    <p>Tạo chuyển động mượt mà, thu hút tương tác người dùng.</p>
+
+    <h3>Transition vs Animation — khi nào dùng cái nào?</h3>
+    <table>
+      <tr><th>Tiêu chí</th><th>Transition</th><th>Animation (@keyframes)</th></tr>
+      <tr><td>Bản chất</td><td>Chuyển động giữa 2 trạng thái</td><td>Chuỗi nhiều bước, tự động lặp</td></tr>
+      <tr><td>Kích hoạt</td><td>Hover, focus, class thay đổi</td><td>Chạy khi trang tải, không cần sự kiện</td></tr>
+      <tr><td>Ví dụ</td><td>Nút đổi màu khi hover</td><td>Loading spinner, bounce</td></tr>
+    </table>
+
+    <h3>Transition cho card</h3>
+    <div class="demo">
+      <span class="demo-label">Live Demo — Hover vào từng card</span>
+      <div class="card-grid">
+        <div class="book-card">
+          <div class="thumb">📘</div>
+          <h4>JavaScript hiện đại</h4>
+          <div class="price">180.000đ</div>
+        </div>
+        <div class="book-card">
+          <div class="thumb">📗</div>
+          <h4>HTML &amp; CSS</h4>
+          <div class="price">150.000đ</div>
+        </div>
+        <div class="book-card">
+          <div class="thumb">📙</div>
+          <h4>React cơ bản</h4>
+          <div class="price">220.000đ</div>
+        </div>
+      </div>
+    </div>
+
+    <pre><code>.book-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.book-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(30, 39, 97, 0.15);
+}</code></pre>
+
+    <h3>Animation @keyframes</h3>
+    <div class="demo">
+      <span class="demo-label">Live Demo — Pop khi thêm vào giỏ, Spinner, Bounce</span>
+      <div class="flex">
+        <button class="cart-btn" id="add-to-cart">
+          <span class="cart-icon" id="cart-icon">🛒</span> Thêm vào giỏ
+        </button>
+        <div class="spinner" title="Loading spinner"></div>
+        <div class="bouncer" title="Bounce animation">⬇️</div>
+      </div>
+    </div>
+
+    <pre><code>@keyframes pop {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+.cart-icon.added {
+  animation: pop 0.3s ease;
+}</code></pre>
+
+    <div class="note">
+      <strong>Bài tập lớp:</strong> Áp dụng <code>clamp()</code> cho h1, h2, p thay vì font-size cố định; thêm class <code>.added</code> vào icon giỏ hàng khi click "Thêm vào giỏ" dùng <code>@keyframes pop</code>.
+    </div>
+    <div class="note">
+      <strong>Bài tập về nhà:</strong> Dùng <code>calc()/clamp()/min()</code> thay thế ít nhất 3 chỗ đang dùng media query; thêm transition mượt cho mọi nút bấm (hover/focus).
+    </div>
+  </section>
+
+  <!-- ========== 3. BEM ========== -->
+  <section>
+    <h2>3. BEM — Block Element Modifier</h2>
+    <p>Quy ước đặt tên giúp CSS dễ đọc, dễ bảo trì khi dự án lớn dần.</p>
+
+    <table>
+      <tr><th>Thành phần</th><th>Cú pháp</th><th>Ví dụ</th></tr>
+      <tr><td>Block</td><td><code>.block</code></td><td><code>.book-card</code></td></tr>
+      <tr><td>Element</td><td><code>.block__element</code></td><td><code>.book-card__title</code></td></tr>
+      <tr><td>Modifier</td><td><code>.block--modifier</code></td><td><code>.book-card--featured</code></td></tr>
+    </table>
+
+    <div class="demo">
+      <span class="demo-label">Live Demo — BEM trong thực tế</span>
+      <div class="bem-grid">
+        <div class="bem-card">
+          <div class="bem-card__title">Sách thường</div>
+          <div class="bem-card__price">150.000đ</div>
+        </div>
+        <div class="bem-card bem-card--featured">
+          <div class="bem-card__title">Sách nổi bật (--featured)</div>
+          <div class="bem-card__price">180.000đ</div>
+        </div>
+        <div class="bem-card">
+          <div class="bem-card__title">Sách giảm giá</div>
+          <div class="bem-card__price bem-card__price--discount">220.000đ</div>
+        </div>
+      </div>
+    </div>
+
+    <pre><code>/* Block */
+.book-card { border: 1px solid #E2E8F0; padding: 16px; }
+
+/* Element */
+.book-card__title { font-size: 15px; font-weight: bold; }
+.book-card__price { color: #0891B2; }
+
+/* Modifier */
+.book-card--featured {
+  border-color: #22D3EE;
+  box-shadow: 0 0 0 2px #22D3EE;
+}
+.book-card__price--discount {
+  text-decoration: line-through;
+  color: #94A3B8;
+}</code></pre>
+
+    <div class="note">
+      <strong>So sánh:</strong> Cách đặt tên <code>.card, .title, .featured</code> trước đây dễ trùng tên và khó biết class thuộc component nào — BEM giải quyết triệt để.
+    </div>
+  </section>
+
+  <!-- ========== 4. DARK MODE ========== -->
+  <section>
+    <h2>4. CSS Custom Properties nâng cao — Dark Mode</h2>
+    <p>Xây dựng hệ thống theme linh hoạt, hỗ trợ Dark Mode.</p>
+
+    <h3>Theming với CSS Variables</h3>
+    <pre><code>:root {
+  --bg-color: #F5F7FF;
+  --text-color: #1E2761;
+  --card-bg: #FFFFFF;
+}
+[data-theme="dark"] {
+  --bg-color: #0F1330;
+  --text-color: #E2E8F0;
+  --card-bg: #1E2761;
+}
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}</code></pre>
+
+    <h3>Toggle Dark Mode bằng JavaScript</h3>
+    <pre><code>const toggleBtn = document.querySelector("#theme-toggle");
+
+toggleBtn.addEventListener("click", () => {
+  const html = document.documentElement;
+  const isDark = html.getAttribute("data-theme") === "dark";
+  html.setAttribute("data-theme", isDark ? "light" : "dark");
+  localStorage.setItem("theme", isDark ? "light" : "dark");
+});</code></pre>
+
+    <div class="demo">
+      <span class="demo-label">Live Demo — Nhấn nút 🌙 ở góc phải trên để đổi theme</span>
+      <p>Toàn bộ trang này đang dùng CSS Variables. Khi đổi theme, màu nền, chữ, card, bảng, code... đều tự động thay đổi mà <strong>không cần sửa HTML</strong>.</p>
+      <p>Theme được lưu vào <code>localStorage</code> — reload trang vẫn giữ nguyên lựa chọn.</p>
+    </div>
+
+    <h3>prefers-color-scheme</h3>
+    <pre><code>@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color: #0F1330;
+    --text-color: #E2E8F0;
+  }
+}</code></pre>
+    <div class="note">
+      <strong>Mẹo:</strong> <code>@media (prefers-color-scheme: dark)</code> tự động áp dụng theme tối theo cài đặt hệ điều hành của người dùng — không cần bấm nút.
+    </div>
+  </section>
+
+  <!-- ========== 5. THỰC HÀNH TỔNG HỢP ========== -->
+  <section>
+    <h2>5. Thực hành tổng hợp</h2>
+    <div class="flex" style="align-items:flex-start;">
+      <div style="flex:1; min-width:260px;">
+        <h3>Bài tập lớp</h3>
+        <ul style="padding-left:20px;">
+          <li>Responsive typography toàn trang: áp dụng <code>clamp()</code> cho h1, h2, p</li>
+          <li>Hiệu ứng "thêm vào giỏ": thêm class <code>.added</code> vào icon giỏ hàng khi click, dùng <code>@keyframes pop</code></li>
+        </ul>
+      </div>
+      <div style="flex:1; min-width:260px;">
+        <h3>Bài tập về nhà</h3>
+        <ul style="padding-left:20px;">
+          <li>Dùng <code>calc()/clamp()/min()</code> thay thế ít nhất 3 chỗ đang dùng media query trong CSS Bookstore</li>
+          <li>Thêm transition mượt cho mọi nút bấm trong trang (hover/focus)</li>
+          <li>Refactor Bookstore theo BEM + thêm dark mode toggle</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Industrial University of Ho Chi Minh City · Buổi 04 — CSS Nâng cao · Trang demo tương tác
+  </footer>
+</div>
+
+<script>
+  // ========== THEME TOGGLE ==========
+  const toggleBtn = document.querySelector("#theme-toggle");
+  const html = document.documentElement;
+
+  // Khôi phục theme đã lưu
+  const savedTheme = localStorage.getItem("theme");
+  if (savedTheme) {
+    html.setAttribute("data-theme", savedTheme);
+    updateToggleLabel();
+  }
+
+  function updateToggleLabel() {
+    const isDark = html.getAttribute("data-theme") === "dark";
+    toggleBtn.textContent = isDark ? "☀️ Light Mode" : "🌙 Dark Mode";
+  }
+
+  toggleBtn.addEventListener("click", () => {
+    const isDark = html.getAttribute("data-theme") === "dark";
+    html.setAttribute("data-theme", isDark ? "light" : "dark");
+    localStorage.setItem("theme", isDark ? "light" : "dark");
+    updateToggleLabel();
+  });
+
+  // ========== CART POP ANIMATION ==========
+  const addBtn = document.querySelector("#add-to-cart");
+  const cartIcon = document.querySelector("#cart-icon");
+
+  addBtn.addEventListener("click", () => {
+    cartIcon.classList.remove("added");
+    // Force reflow để animation chạy lại mỗi lần click
+    void cartIcon.offsetWidth;
+    cartIcon.classList.add("added");
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,2334 @@
+```html
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buổi 1 - HTML căn bản (HTML-1 &amp; HTML-2) | Live Demo &amp; Test</title>
+  <style>
+    /* =========================================================
+       1. DESIGN TOKENS & THEME (LIGHT / DARK)
+       ========================================================= */
+    :root {
+      --bg: #f4f6fb;
+      --bg-elev: #ffffff;
+      --bg-soft: #eef2ff;
+      --bg-code: #0f172a;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #dbe3f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #dbeafe;
+      --accent: #7c3aed;
+      --success: #059669;
+      --success-soft: #d1fae5;
+      --warning: #d97706;
+      --warning-soft: #fef3c7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+      --radius-sm: 9px;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --bg-elev: #131c31;
+      --bg-soft: #1b2742;
+      --bg-code: #060a14;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --border: #24324d;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.18);
+      --accent: #a78bfa;
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.16);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.16);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.16);
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    code, pre, textarea.code-editor { font-family: var(--font-mono); }
+
+    /* =========================================================
+       2. TOPBAR & NAVIGATION
+       ========================================================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(15,23,42,0.04);
+    }
+    .topbar-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0.6rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--text);
+    }
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 900;
+    }
+    .brand small {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+    .nav-tabs {
+      display: flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .nav-tab {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 0.45rem 0.8rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .nav-tab:hover {
+      background: var(--bg-soft);
+      color: var(--text);
+    }
+    .nav-tab.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+    }
+    .topbar-actions {
+      display: flex;
+      gap: 0.4rem;
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text);
+      padding: 0.42rem 0.8rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); color: #fff; }
+    .btn-success {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+    .btn-success:hover { filter: brightness(0.95); color: #fff; }
+    .btn-danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+    .btn-sm { padding: 0.28rem 0.6rem; font-size: 0.78rem; }
+    .btn-ghost { background: transparent; border-color: transparent; }
+
+    /* Focus / Presenter mode */
+    body.focus-mode .brand small,
+    body.focus-mode .hero-banner { display: none; }
+    body.focus-mode .container { max-width: 1120px; }
+    body.focus-mode .section-card { font-size: 1.08rem; }
+
+    /* =========================================================
+       3. LAYOUT & CARDS
+       ========================================================= */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 3rem;
+    }
+    .tab-panel { display: none; animation: fadeIn 0.22s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-banner {
+      background: linear-gradient(125deg, #1d4ed8 0%, #4f46e5 55%, #7c3aed 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow);
+    }
+    .hero-banner h1 { margin: 0 0 0.35rem; font-size: 1.65rem; line-height: 1.25; }
+    .hero-banner p { margin: 0; opacity: 0.92; max-width: 680px; }
+    .hero-pills { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.75rem; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.24rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .hero-banner .pill {
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.28);
+    }
+    .pill-success { background: var(--success-soft); color: var(--success); }
+    .pill-warning { background: var(--warning-soft); color: var(--warning); }
+    .pill-danger { background: var(--danger-soft); color: var(--danger); }
+
+    .section-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      margin-bottom: 1.2rem;
+      box-shadow: var(--shadow);
+    }
+    .section-card h2 {
+      margin: 0 0 0.45rem;
+      font-size: 1.28rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .section-card h3 {
+      margin: 1rem 0 0.45rem;
+      font-size: 1.04rem;
+      color: var(--primary);
+    }
+    .slide-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.16rem 0.55rem;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      color: var(--accent);
+      border: 1px solid var(--border);
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+      align-items: center;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    @media (max-width: 900px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    .info-box {
+      background: var(--bg-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+      margin: 0.75rem 0;
+    }
+    .info-box.warning { border-left-color: var(--warning); background: var(--warning-soft); }
+    .info-box.success { border-left-color: var(--success); background: var(--success-soft); }
+    .info-box.danger { border-left-color: var(--danger); background: var(--danger-soft); }
+
+    /* =========================================================
+       4. CODE BLOCKS
+       ========================================================= */
+    .code-wrap {
+      background: var(--bg-code);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      margin: 0.75rem 0;
+      border: 1px solid #1e293b;
+    }
+    .code-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.45rem 0.75rem;
+      background: #1e293b;
+      color: #cbd5e1;
+      font-size: 0.78rem;
+      font-weight: 600;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .code-actions { display: flex; gap: 0.35rem; }
+    .code-wrap pre {
+      margin: 0;
+      padding: 0.9rem 1rem;
+      overflow-x: auto;
+      color: #e2e8f0;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      tab-size: 2;
+    }
+    .code-inline {
+      background: var(--bg-soft);
+      color: var(--primary);
+      padding: 0.1rem 0.38rem;
+      border-radius: 5px;
+      font-size: 0.88em;
+      font-family: var(--font-mono);
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; margin: 0.7rem 0; }
+    table.styled {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+    table.styled th, table.styled td {
+      padding: 0.58rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+    table.styled thead th {
+      background: var(--bg-soft);
+      font-weight: 700;
+      color: var(--text);
+    }
+    table.styled tbody tr:hover { background: var(--bg-soft); }
+    table.styled tfoot td { background: var(--bg-soft); font-weight: 700; }
+
+    /* =========================================================
+       5. INTERACTIVE DEMOS (TRIO, DOM, WIREFRAME, FORM)
+       ========================================================= */
+    .trio-demo-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      background: var(--bg);
+    }
+    .trio-book {
+      padding: 0.9rem;
+      background: #fff;
+      color: #111;
+      border: 1px solid #ccc;
+      font-family: "Times New Roman", serif;
+      transition: all 0.28s ease;
+    }
+    .trio-book.has-css {
+      font-family: var(--font-sans);
+      border: none;
+      border-radius: 14px;
+      padding: 1.15rem;
+      background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.14);
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .trio-book.has-css h4 { color: #1d4ed8; margin: 0 0 0.25rem; font-size: 1.12rem; }
+    .trio-book.has-css .price { color: #dc2626; font-weight: 800; font-size: 1.05rem; }
+    .trio-book.has-css button {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 0.45rem 0.95rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* DOM Tree */
+    .dom-node {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.4rem 0.7rem;
+      background: var(--bg-elev);
+      cursor: pointer;
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: all 0.15s;
+    }
+    .dom-node:hover, .dom-node.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .dom-branch { margin-left: 1.4rem; padding-left: 0.8rem; border-left: 2px dashed var(--border); margin-top: 0.4rem; }
+
+    /* Wireframe Semantic */
+    .wf-grid { display: flex; flex-direction: column; gap: 0.5rem; }
+    .wf-box {
+      border: 2px dashed var(--primary);
+      background: var(--primary-soft);
+      border-radius: 10px;
+      padding: 0.65rem;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .wf-box:hover, .wf-box.active {
+      border-style: solid;
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.2);
+      transform: translateY(-1px);
+    }
+    .wf-nav { background: var(--success-soft); border-color: var(--success); margin-top: 0.4rem; }
+    .wf-main { background: var(--bg-soft); border-color: var(--accent); }
+    .wf-row { display: grid; grid-template-columns: 2.3fr 1fr; gap: 0.5rem; }
+    .wf-aside { background: var(--warning-soft); border-color: var(--warning); }
+    .wf-footer { background: var(--danger-soft); border-color: var(--danger); }
+    @media (max-width: 640px) { .wf-row { grid-template-columns: 1fr; } }
+
+    /* Demo Inputs */
+    .demo-input {
+      width: 100%;
+      padding: 0.42rem 0.6rem;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--bg-elev);
+      color: var(--text);
+      font-size: 0.88rem;
+    }
+    .demo-input[type="checkbox"], .demo-input[type="radio"] { width: auto; }
+    .demo-input[type="color"] { height: 34px; padding: 2px; }
+
+    /* =========================================================
+       6. LIVE CODE LAB
+       ========================================================= */
+    .lab-toolbar {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius);
+    }
+    .lab-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+      min-height: 540px;
+    }
+    .lab-split.vertical { grid-template-columns: 1fr; }
+    .lab-split.preview-only .lab-editor-pane { display: none; }
+    .lab-split.preview-only { grid-template-columns: 1fr; }
+    @media (max-width: 960px) { .lab-split { grid-template-columns: 1fr; } }
+
+    .lab-pane {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .lab-pane-head {
+      padding: 0.5rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      background: var(--bg-soft);
+    }
+    .editor-area-wrap {
+      display: flex;
+      flex: 1;
+      min-height: 360px;
+      background: var(--bg-code);
+    }
+    .line-nums {
+      width: 44px;
+      padding: 0.8rem 0.45rem;
+      text-align: right;
+      background: #0b1220;
+      color: #64748b;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      line-height: 1.55;
+      user-select: none;
+      overflow: hidden;
+      border-right: 1px solid #1e293b;
+      white-space: pre;
+    }
+    textarea.code-editor {
+      flex: 1;
+      border: none;
+      outline: none;
+      resize: none;
+      padding: 0.8rem;
+      background: var(--bg-code);
+      color: #e2e8f0;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      tab-size: 2;
+      min-height: 360px;
+    }
+    .preview-stage {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      background: #cbd5e1;
+      padding: 0.5rem;
+      overflow: auto;
+      min-height: 360px;
+    }
+    [data-theme="dark"] .preview-stage { background: #0f172a; }
+    iframe.preview-frame {
+      width: 100%;
+      height: 100%;
+      min-height: 380px;
+      border: none;
+      background: #fff;
+      border-radius: 6px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+      transition: width 0.25s ease;
+    }
+    .tag-analyzer {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      padding: 0.65rem 0.85rem;
+      border-top: 1px solid var(--border);
+      background: var(--bg-elev);
+      font-size: 0.78rem;
+    }
+    .stat-chip {
+      padding: 0.18rem 0.5rem;
+      border-radius: 6px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-weight: 600;
+    }
+    .stat-chip.warn { background: var(--warning-soft); border-color: var(--warning); color: var(--warning); }
+    .stat-chip.ok { background: var(--success-soft); border-color: var(--success); color: var(--success); }
+
+    /* =========================================================
+       7. LAB TIMER & CHECKLIST
+       ========================================================= */
+    .timer-display {
+      font-size: 2.8rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+    }
+    .timer-display.urgent { color: var(--danger); animation: pulse 1s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.45; } }
+    .checklist label {
+      display: flex;
+      gap: 0.55rem;
+      align-items: flex-start;
+      padding: 0.42rem 0.5rem;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .checklist label:hover { background: var(--bg-soft); }
+    .checklist input:checked + span { text-decoration: line-through; color: var(--text-muted); }
+
+    /* =========================================================
+       8. QUIZ
+       ========================================================= */
+    .quiz-sticky-bar {
+      position: sticky;
+      top: 62px;
+      z-index: 30;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.65rem 1rem;
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow);
+    }
+    .q-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(34px, 1fr));
+      gap: 0.32rem;
+    }
+    .q-dot {
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text-muted);
+      border-radius: 7px;
+      height: 32px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .q-dot.answered { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); }
+    .q-dot.current { outline: 2px solid var(--accent); }
+    .q-dot.correct { background: var(--success); color: #fff; border-color: var(--success); }
+    .q-dot.wrong { background: var(--danger); color: #fff; border-color: var(--danger); }
+
+    .opt-label {
+      display: flex;
+      gap: 0.6rem;
+      align-items: flex-start;
+      padding: 0.62rem 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 0.45rem;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .opt-label:hover { border-color: var(--primary); background: var(--bg-soft); }
+    .opt-label.selected { border-color: var(--primary); background: var(--primary-soft); font-weight: 600; }
+    .opt-label.is-correct { border-color: var(--success); background: var(--success-soft); }
+    .opt-label.is-wrong { border-color: var(--danger); background: var(--danger-soft); }
+
+    /* =========================================================
+       9. TOAST & MODAL
+       ========================================================= */
+    .toast-container {
+      position: fixed;
+      bottom: 1.2rem;
+      right: 1.2rem;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .toast {
+      background: #0f172a;
+      color: #fff;
+      padding: 0.6rem 0.95rem;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+      animation: fadeIn 0.2s ease;
+    }
+    .toast.success { background: #047857; }
+    .toast.error { background: #b91c1c; }
+
+    /* =========================================================
+       10. PRINT STYLES (PDF REPORT / SYLLABUS)
+       ========================================================= */
+    @media print {
+      .topbar, .lab-toolbar, .quiz-sticky-bar, .no-print, .toast-container, .filter-bar { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .section-card { box-shadow: none !important; border: 1px solid #ccc !important; break-inside: avoid; }
+      .container { max-width: 100% !important; padding: 0 !important; }
+      .print-only { display: block !important; }
+    }
+    .print-only { display: none; }
+  </style>
+</head>
+<body>
+
+  <!-- =======================================================
+       TOP NAVIGATION BAR
+       ======================================================= -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">&lt;/&gt;</span>
+        <div>
+          Buổi 1: HTML căn bản
+          <small>HTML-1 &amp; HTML-2 • Live Demo &amp; Test (27 Slides)</small>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Điều hướng chính">
+        <button class="nav-tab active" data-tab="lesson">📘 Bài học &amp; Lý thuyết</button>
+        <button class="nav-tab" data-tab="lab">🧪 Live Code Lab</button>
+        <button class="nav-tab" data-tab="practice">⏱️ Thực hành &amp; Timer</button>
+        <button class="nav-tab" data-tab="challenge">🎯 Thử thách Code</button>
+        <button class="nav-tab" data-tab="quiz">📝 Trắc nghiệm (30 câu)</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="btn btn-sm" id="btnFocus" title="Chế độ trình chiếu gọn">📽️ Trình chiếu</button>
+        <button class="btn btn-sm" id="btnTheme" title="Chuyển sáng/tối">🌙 Tối</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- =======================================================
+         TAB 1: BÀI HỌC & LÝ THUYẾT (HTML-1 & HTML-2)
+         ======================================================= -->
+    <section id="tab-lesson" class="tab-panel active">
+      <div class="hero-banner">
+        <div>
+          <h1>Buổi 1 — HTML căn bản (HTML-1 &amp; HTML-2)</h1>
+          <p>Nền tảng HTML, cấu trúc tài liệu chuẩn, các thẻ nội dung cơ bản, Semantic HTML5, Biểu mẫu (Form) &amp; nhúng đa phương tiện (Media). Đầy đủ 27 slide kèm Live Demo tương tác.</p>
+          <div class="hero-pills">
+            <span class="pill">HTML-1: Nền tảng &amp; Thẻ cơ bản (Slide 1–13)</span>
+            <span class="pill">HTML-2: Semantic HTML5 &amp; Form (Slide 14–27)</span>
+            <span class="pill">Offline 100% • SVG sắc nét</span>
+          </div>
+        </div>
+        <div class="no-print">
+          <button class="btn" style="background:#fff;color:#1d4ed8;border:none;" onclick="switchTab('lab')">🚀 Mở Live Code Lab</button>
+        </div>
+      </div>
+
+      <!-- Filter học phần -->
+      <div class="filter-bar">
+        <strong>Hiển thị:</strong>
+        <button class="btn btn-primary btn-sm lesson-filter" data-filter="all">Tất cả (HTML-1 &amp; HTML-2)</button>
+        <button class="btn btn-sm lesson-filter" data-filter="html1">Chỉ HTML-1 (Slide 1–13)</button>
+        <button class="btn btn-sm lesson-filter" data-filter="html2">Chỉ HTML-2 (Slide 14–27)</button>
+        <button class="btn btn-sm" onclick="document.getElementById('cheatsheet-sec').scrollIntoView({behavior:'smooth'})">🔎 Tra cứu nhanh thẻ HTML</button>
+      </div>
+
+      <!-- ===== HỌC PHẦN A: HTML-1 ===== -->
+      <div class="lesson-part" data-part="html1">
+        <div class="section-card">
+          <h2>🎯 Giới thiệu buổi học — HTML-1: Nền tảng HTML <span class="slide-badge">Slide 1–2</span></h2>
+          <p>File thực hành chuẩn: <code class="code-inline">index.html</code> — Cấu trúc tài liệu, các thẻ cơ bản và semantic đơn giản.</p>
+          <div class="grid-3">
+            <div class="info-box"><strong>1. Giới thiệu HTML</strong><br>HTML là gì, vai trò trong hệ sinh thái Web &amp; cấu trúc tài liệu chuẩn.</div>
+            <div class="info-box"><strong>2. Các thẻ nội dung</strong><br>Heading, đoạn văn, danh sách (list), liên kết (link), hình ảnh (image) và bảng (table).</div>
+            <div class="info-box success"><strong>3. Thực hành trên lớp</strong><br>Dựng trang giới thiệu bản thân hoàn chỉnh (45p + 15p chấm).</div>
+          </div>
+        </div>
+
+        <!-- Mục 1: HTML là gì? -->
+        <div class="section-card">
+          <h2>1. HTML là gì &amp; Vai trò trong hệ sinh thái Web <span class="slide-badge">Slide 3</span></h2>
+          <div class="grid-2">
+            <div>
+              <ul>
+                <li><strong>HyperText Markup Language</strong> — ngôn ngữ đánh dấu siêu văn bản.</li>
+                <li><strong>Vai trò trong bộ ba Web:</strong>
+                  <ul>
+                    <li><strong>HTML:</strong> dựng cấu trúc &amp; nội dung trang web.</li>
+                    <li><strong>CSS:</strong> trang trí giao diện (màu sắc, bố cục, font chữ).</li>
+                    <li><strong>JavaScript:</strong> xử lý hành vi &amp; tương tác người dùng.</li>
+                  </ul>
+                </li>
+                <li><strong>Không phải ngôn ngữ lập trình:</strong> HTML là ngôn ngữ đánh dấu (markup) — mô tả cấu trúc bằng các thẻ (<em>tag</em>), không có logic điều khiển (if/else, vòng lặp).</li>
+                <li><strong>Được trình duyệt diễn giải:</strong> Trình duyệt đọc file <code class="code-inline">.html</code>, dựng cây <strong>DOM (Document Object Model)</strong> rồi hiển thị lên màn hình.</li>
+              </ul>
+              <div class="info-box">
+                <strong>Mở rộng cú pháp HTML:</strong><br>
+                • Cú pháp chuẩn: <code class="code-inline">&lt;tag attr="giá trị"&gt;Nội dung&lt;/tag&gt;</code><br>
+                • Thẻ rỗng (Void elements - không có thẻ đóng): <code class="code-inline">&lt;img&gt;</code>, <code class="code-inline">&lt;br&gt;</code>, <code class="code-inline">&lt;hr&gt;</code>, <code class="code-inline">&lt;meta&gt;</code>, <code class="code-inline">&lt;input&gt;</code><br>
+                • Ghi chú (Comment): <code class="code-inline">&lt;!-- Ghi chú không hiện trên giao diện --&gt;</code>
+              </div>
+            </div>
+
+            <!-- DEMO TƯƠNG TÁC: BỘ BA WEB SỐNG -->
+            <div class="trio-demo-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.65rem;flex-wrap:wrap;gap:0.4rem;">
+                <strong>⚡ Live Demo: Bộ ba Web sống</strong>
+                <div style="display:flex;gap:0.6rem;font-size:0.84rem;font-weight:600;">
+                  <label style="cursor:pointer;"><input type="checkbox" id="toggleCss" checked> CSS (Trang trí)</label>
+                  <label style="cursor:pointer;"><input type="checkbox" id="toggleJs" checked> JS (Tương tác)</label>
+                </div>
+              </div>
+              <div id="trioBook" class="trio-book has-css">
+                <svg width="74" height="96" viewBox="0 0 74 96" aria-label="Bìa sách Lập trình Web">
+                  <rect width="74" height="96" rx="8" fill="#1d4ed8"/>
+                  <rect x="8" y="10" width="58" height="12" rx="3" fill="#60a5fa"/>
+                  <text x="37" y="48" text-anchor="middle" fill="#fff" font-size="10" font-weight="700" font-family="sans-serif">HTML5</text>
+                  <text x="37" y="62" text-anchor="middle" fill="#dbeafe" font-size="8" font-family="sans-serif">CĂN BẢN</text>
+                  <rect x="14" y="76" width="46" height="5" rx="2" fill="#93c5fd"/>
+                </svg>
+                <div>
+                  <h4>Sách Lập trình Web</h4>
+                  <p style="margin:0.2rem 0;font-size:0.88rem;">Học HTML, CSS, JS từ nền tảng.</p>
+                  <p class="price" style="margin:0.2rem 0;">150,000đ</p>
+                  <button type="button" id="trioAddBtn">Thêm vào giỏ (<span id="trioCount">0</span>)</button>
+                </div>
+              </div>
+              <p id="trioHint" style="font-size:0.8rem;color:var(--text-muted);margin:0.6rem 0 0;">Đang bật cả <strong>HTML + CSS + JS</strong>. Hãy thử tắt CSS hoặc JS để quan sát sự khác biệt!</p>
+            </div>
+          </div>
+
+          <!-- SƠ ĐỒ CÂY DOM TƯƠNG TÁC -->
+          <h3>🌳 Sơ đồ cây DOM (Document Object Model) tương tác</h3>
+          <div class="grid-2" style="align-items:start;">
+            <div style="padding:0.8rem;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);">
+              <button class="dom-node active" data-dom="document">Document</button>
+              <div class="dom-branch">
+                <button class="dom-node" data-dom="html">&lt;html lang="vi"&gt;</button>
+                <div class="dom-branch">
+                  <button class="dom-node" data-dom="head">&lt;head&gt;</button>
+                  <div class="dom-branch">
+                    <button class="dom-node" data-dom="meta">&lt;meta charset="UTF-8"&gt;</button>
+                    <button class="dom-node" data-dom="title">&lt;title&gt;Trang giới thiệu&lt;/title&gt;</button>
+                  </div>
+                </div>
+                <div class="dom-branch">
+                  <button class="dom-node" data-dom="body">&lt;body&gt;</button>
+                  <div class="dom-branch">
+                    <button class="dom-node" data-dom="h1">&lt;h1&gt;Xin chào!&lt;/h1&gt;</button>
+                    <button class="dom-node" data-dom="p">&lt;p&gt;Đoạn văn bản...&lt;/p&gt;</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="info-box" id="domExplainBox" style="margin:0;">
+              <strong>Node: <code>Document</code></strong>
+              <p style="margin:0.35rem 0 0;">Là gốc cao nhất của cây DOM đại diện cho toàn bộ trang web mà trình duyệt nạp từ file <code>.html</code>. JavaScript có thể truy cập và chỉnh sửa mọi thẻ bên trong thông qua đối tượng <code>document</code>.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mục 2: Cấu trúc tài liệu HTML chuẩn -->
+        <div class="section-card">
+          <h2>2. Cấu trúc tài liệu HTML chuẩn <span class="slide-badge">Slide 4–5</span></h2>
+          <div class="code-wrap" data-preset="hello">
+            <div class="code-head">
+              <span>index.html — Cấu trúc HTML5 chuẩn</span>
+              <div class="code-actions">
+                <button class="btn btn-sm btn-copy">📋 Copy</button>
+                <button class="btn btn-sm btn-primary btn-open-lab">🧪 Mở trong Live Lab</button>
+              </div>
+            </div>
+            <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="vi"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Trang giới thiệu&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Xin chào, đây là trang HTML đầu tiên!&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+          </div>
+          <div class="grid-2">
+            <ul>
+              <li><code class="code-inline">&lt;!DOCTYPE html&gt;</code> — khai báo chuẩn HTML5, luôn ở dòng đầu tiên.</li>
+              <li><code class="code-inline">&lt;html lang="vi"&gt;</code> — thẻ gốc, khai báo ngôn ngữ nội dung trang.</li>
+              <li><code class="code-inline">&lt;head&gt;</code> — chứa metadata: charset, viewport, title, liên kết CSS/JS.</li>
+              <li><code class="code-inline">&lt;meta charset="UTF-8"&gt;</code> — đảm bảo hiển thị đúng tiếng Việt có dấu.</li>
+              <li><code class="code-inline">&lt;meta name="viewport"&gt;</code> — bắt buộc để trang responsive trên di động.</li>
+              <li><code class="code-inline">&lt;body&gt;</code> — chứa toàn bộ nội dung hiển thị cho người dùng.</li>
+            </ul>
+            <div>
+              <div class="info-box success">
+                <strong>💡 Mẹo thực hành (Slide 5):</strong><br>
+                Dùng <strong>Live Server</strong> (extension VS Code) để tự động reload trình duyệt mỗi khi lưu file — giúp thấy kết quả ngay lập tức!
+              </div>
+              <div class="info-box">
+                <strong>⚡ Mở rộng:</strong> Gõ <code class="code-inline">!</code> + <kbd>Enter</kbd> (Emmet) trong VS Code để sinh nhanh khung HTML5. Đặt tên file không dấu, không khoảng trắng (ưu tiên <code class="code-inline">index.html</code> cho trang chủ).<br>
+                <strong>HTML Entities thông dụng:</strong> <code class="code-inline">&amp;copy;</code> (&copy;) • <code class="code-inline">&amp;amp;</code> (&amp;) • <code class="code-inline">&amp;lt;</code> (&lt;) • <code class="code-inline">&amp;gt;</code> (&gt;) • <code class="code-inline">&amp;nbsp;</code> (khoảng trắng không ngắt).
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mục 3: Nhóm thẻ nội dung cơ bản -->
+        <div class="section-card">
+          <h2>3. Các thẻ nội dung cơ bản (Heading, List, Link, Image, Table) <span class="slide-badge">Slide 6–10</span></h2>
+          <div class="table-wrap">
+            <table class="styled">
+              <thead><tr><th>Nhóm thẻ</th><th>Các thẻ tiêu biểu</th><th>Công dụng &amp; lưu ý chuẩn SEO</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Heading &amp; đoạn văn</strong></td><td><code>&lt;h1&gt;–&lt;h6&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;br&gt;</code>, <code>&lt;hr&gt;</code></td><td>Mức độ quan trọng giảm dần từ h1 đến h6. Mỗi trang chỉ nên có <strong>1 thẻ &lt;h1&gt;</strong>.</td></tr>
+                <tr><td><strong>Định dạng chữ (mở rộng)</strong></td><td><code>&lt;strong&gt;</code>, <code>&lt;em&gt;</code>, <code>&lt;mark&gt;</code>, <code>&lt;code&gt;</code>, <code>&lt;sub&gt;</code>, <code>&lt;sup&gt;</code></td><td>Dùng <code>&lt;strong&gt;</code>/<code>&lt;em&gt;</code> thay <code>&lt;b&gt;</code>/<code>&lt;i&gt;</code> để nhấn mạnh ngữ nghĩa.</td></tr>
+                <tr><td><strong>Danh sách</strong></td><td><code>&lt;ul&gt;/&lt;li&gt;</code>, <code>&lt;ol&gt;/&lt;li&gt;</code>, <code>&lt;dl&gt;/&lt;dt&gt;/&lt;dd&gt;</code></td><td><code>&lt;ul&gt;</code> không thứ tự (bullet); <code>&lt;ol&gt;</code> có thứ tự (đánh số).</td></tr>
+                <tr><td><strong>Liên kết</strong></td><td><code>&lt;a href="..." target="_blank" rel="noopener noreferrer"&gt;</code></td><td>Hỗ trợ URL ngoài, <code>mailto:</code>, <code>tel:</code>, neo <code>#id</code>, đường dẫn tương đối/tuyệt đối.</td></tr>
+                <tr><td><strong>Hình ảnh</strong></td><td><code>&lt;img src="..." alt="..."&gt;</code>, <code>&lt;figure&gt;</code></td><td>Luôn có thuộc tính <code>alt</code> để hỗ trợ SEO và accessibility (người khiếm thị).</td></tr>
+                <tr><td><strong>Bảng dữ liệu</strong></td><td><code>&lt;table&gt;</code>, <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, <code>&lt;tfoot&gt;</code>, <code>&lt;tr&gt;</code>, <code>&lt;th&gt;</code>, <code>&lt;td&gt;</code></td><td>Dùng <code>colspan</code> / <code>rowspan</code> để gộp ô theo cột hoặc dòng.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <h3>Ví dụ: Heading, danh sách và liên kết <span class="slide-badge">Slide 8</span></h3>
+              <div class="code-wrap" data-preset="profile_basic">
+                <div class="code-head">
+                  <span>Slide 8 — Nguyễn Văn A</span>
+                  <div class="code-actions">
+                    <button class="btn btn-sm btn-copy">📋 Copy</button>
+                    <button class="btn btn-sm btn-primary btn-open-lab">🧪 Mở Lab</button>
+                  </div>
+                </div>
+                <pre><code>&lt;h1&gt;Nguyễn Văn A&lt;/h1&gt;
+&lt;h2&gt;Sinh viên CNTT&lt;/h2&gt;
+&lt;p&gt;Tôi đang học lập trình web tại trường ABC.&lt;/p&gt;
+&lt;h3&gt;Kỹ năng của tôi&lt;/h3&gt;
+&lt;ul&gt;
+  &lt;li&gt;HTML &amp;amp; CSS&lt;/li&gt;
+  &lt;li&gt;JavaScript cơ bản&lt;/li&gt;
+  &lt;li&gt;Thiết kế responsive&lt;/li&gt;
+&lt;/ul&gt;
+&lt;a href="https://github.com" target="_blank" rel="noopener noreferrer"&gt;
+  Xem GitHub của tôi
+&lt;/a&gt;</code></pre>
+              </div>
+            </div>
+
+            <div>
+              <h3>So sánh &lt;ul&gt; vs &lt;ol&gt; <span class="slide-badge">Slide 9</span></h3>
+              <div class="grid-2" style="gap:0.6rem;">
+                <div class="info-box" style="margin:0;">
+                  <strong>&lt;ul&gt; — Unordered List</strong>
+                  <ul style="margin:0.4rem 0 0;padding-left:1.2rem;font-size:0.88rem;">
+                    <li>Không quan trọng thứ tự</li>
+                    <li>Hiển thị dấu chấm (bullet)</li>
+                    <li>VD: kỹ năng, tính năng</li>
+                  </ul>
+                </div>
+                <div class="info-box success" style="margin:0;">
+                  <strong>&lt;ol&gt; — Ordered List</strong>
+                  <ol style="margin:0.4rem 0 0;padding-left:1.2rem;font-size:0.88rem;">
+                    <li>Thứ tự / trình tự quan trọng</li>
+                    <li>Đánh số tự động (type, start)</li>
+                    <li>VD: các bước hướng dẫn</li>
+                  </ol>
+                </div>
+              </div>
+              <div class="info-box" style="margin-top:0.6rem;">
+                <strong>Block-level vs Inline:</strong><br>
+                <span style="display:inline-block;background:var(--primary-soft);padding:2px 6px;border-radius:4px;margin:2px;">Block: chiếm 100% dòng (h1, p, div, ul, table)</span>
+                <span style="background:var(--warning-soft);padding:2px 6px;border-radius:4px;margin:2px;">Inline: nằm cùng dòng (a, span, strong, img)</span>
+              </div>
+            </div>
+          </div>
+
+          <h3>Bảng dữ liệu với &lt;table&gt; (Dữ liệu Slide 10 + Mở rộng thead/tbody/tfoot) <span class="slide-badge">Slide 10</span></h3>
+          <div class="table-wrap">
+            <table class="styled">
+              <caption style="caption-side:top;text-align:left;font-weight:700;padding-bottom:0.35rem;">Danh mục sách Bookstore Online</caption>
+              <thead><tr><th>Sản phẩm</th><th>Giá</th><th>Số lượng</th></tr></thead>
+              <tbody>
+                <tr><td>Sách Lập trình Web</td><td>150,000đ</td><td>12</td></tr>
+                <tr><td>Sách React Native</td><td>180,000đ</td><td>8</td></tr>
+                <tr><td>Sách TypeScript</td><td>160,000đ</td><td>15</td></tr>
+              </tbody>
+              <tfoot><tr><td colspan="2">Tổng số lượng tồn kho (colspan="2")</td><td>35 cuốn</td></tr></tfoot>
+            </table>
+          </div>
+          <button class="btn btn-sm btn-primary" onclick="loadPresetAndGo('table_books')">🧪 Mở code bảng sách đầy đủ trong Live Lab</button>
+        </div>
+      </div>
+
+      <!-- ===== HỌC PHẦN B: HTML-2 ===== -->
+      <div class="lesson-part" data-part="html2">
+        <div class="section-card">
+          <h2>🎯 Giới thiệu học phần — HTML-2: Semantic HTML5 &amp; Form <span class="slide-badge">Slide 14–15</span></h2>
+          <p>Cấu trúc trang ngữ nghĩa, biểu mẫu nhập liệu và nhúng nội dung đa phương tiện (video, audio, iframe).</p>
+          <div class="grid-3">
+            <div class="info-box"><strong>1. Semantic HTML5</strong><br>header, nav, main, section, article, aside, footer.</div>
+            <div class="info-box"><strong>2. Form &amp; Media</strong><br>form, input, label, select, textarea, validation &amp; video/audio/iframe.</div>
+            <div class="info-box success"><strong>3. Thực hành Landing page</strong><br>Layout Bookstore Online semantic + form liên hệ.</div>
+          </div>
+        </div>
+
+        <!-- Mục 4: Semantic HTML5 -->
+        <div class="section-card">
+          <h2>4. Semantic HTML5 &amp; So sánh với &lt;div&gt; thông thường <span class="slide-badge">Slide 16–19</span></h2>
+          <div class="grid-2">
+            <div>
+              <div class="info-box danger" style="margin-top:0;">
+                <strong>❌ &lt;div&gt; thông thường (div-soup)</strong>
+                <ul style="margin:0.35rem 0 0;">
+                  <li>Không mang ý nghĩa nội dung bên trong</li>
+                  <li>Trình duyệt &amp; công cụ tìm kiếm không hiểu vai trò</li>
+                  <li>Khó cho công nghệ hỗ trợ (screen reader)</li>
+                </ul>
+              </div>
+              <div class="info-box success">
+                <strong>✅ Thẻ Semantic HTML5</strong>
+                <ul style="margin:0.35rem 0 0;">
+                  <li>Mô tả rõ vai trò của từng vùng nội dung</li>
+                  <li>Cải thiện <strong>SEO</strong> — Google hiểu cấu trúc trang tốt hơn</li>
+                  <li>Hỗ trợ <strong>Accessibility</strong> cho người khiếm thị</li>
+                </ul>
+              </div>
+              <p style="font-size:0.88rem;color:var(--text-muted);"><strong>Mở rộng thêm:</strong> <code>&lt;figure&gt;/&lt;figcaption&gt;</code> (ảnh kèm chú thích), <code>&lt;time&gt;</code> (thời gian chuẩn máy đọc), <code>&lt;details&gt;/&lt;summary&gt;</code> (khối đóng/mở không cần JS).</p>
+            </div>
+
+            <!-- SƠ ĐỒ WIREFRAME TƯƠNG TÁC -->
+            <div>
+              <p style="margin:0 0 0.45rem;font-weight:700;">🖱️ Bấm vào từng khối layout để xem công dụng:</p>
+              <div class="wf-grid">
+                <div class="wf-box active" data-wf="header">
+                  &lt;header&gt; — Phần đầu trang (Logo / Tiêu đề)
+                  <div class="wf-box wf-nav" data-wf="nav">&lt;nav&gt; — Menu điều hướng chính</div>
+                </div>
+                <div class="wf-row">
+                  <div class="wf-box wf-main" data-wf="main">
+                    &lt;main&gt; — Nội dung chính (chỉ 1 lần/trang)
+                    <div class="wf-box" style="margin-top:0.4rem;background:var(--bg-elev);" data-wf="section">
+                      &lt;section&gt; — Nhóm nội dung theo chủ đề
+                      <div class="wf-box" style="margin-top:0.35rem;background:var(--primary-soft);" data-wf="article">&lt;article&gt; — Nội dung độc lập (sách, bài viết)</div>
+                    </div>
+                  </div>
+                  <div class="wf-box wf-aside" data-wf="aside">&lt;aside&gt;<br><small style="font-weight:500;">Nội dung phụ, sidebar, sách bán chạy</small></div>
+                </div>
+                <div class="wf-box wf-footer" data-wf="footer">&lt;footer&gt; — Chân trang (bản quyền, liên hệ)</div>
+              </div>
+              <div class="info-box" id="wfExplainBox" style="margin-top:0.65rem;">
+                <strong>&lt;header&gt;:</strong> Chứa phần đầu của trang hoặc của một section (logo, tên website Bookstore Online, khẩu hiệu, thanh tìm kiếm).
+              </div>
+            </div>
+          </div>
+
+          <div class="code-wrap" data-preset="semantic_basic">
+            <div class="code-head">
+              <span>Slide 19 — Layout Bookstore Online dùng Semantic HTML5</span>
+              <div class="code-actions">
+                <button class="btn btn-sm btn-copy">📋 Copy</button>
+                <button class="btn btn-sm btn-primary btn-open-lab">🧪 Mở trong Live Lab</button>
+              </div>
+            </div>
+            <pre><code>&lt;body&gt;
+  &lt;header&gt;
+    &lt;h1&gt;Bookstore Online&lt;/h1&gt;
+    &lt;nav&gt;
+      &lt;a href="#home"&gt;Trang chủ&lt;/a&gt;
+      &lt;a href="#books"&gt;Sách&lt;/a&gt;
+      &lt;a href="#contact"&gt;Liên hệ&lt;/a&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+  &lt;main&gt;
+    &lt;section id="books"&gt;
+      &lt;h2&gt;Sách nổi bật&lt;/h2&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+  &lt;footer&gt;
+    &lt;p&gt;&amp;copy; 2026 Bookstore Online&lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;</code></pre>
+          </div>
+        </div>
+
+        <!-- Mục 5: Form nhập liệu & Validation -->
+        <div class="section-card">
+          <h2>5. Form nhập liệu &amp; HTML5 Validation <span class="slide-badge">Slide 20–23</span></h2>
+          <div class="grid-2">
+            <div>
+              <h3>Form đăng ký nhận tin (Bookstore) — Chạy thật! <span class="slide-badge">Slide 22</span></h3>
+              <form id="demoNewsletterForm" style="background:var(--bg);border:1px solid var(--border);padding:1rem;border-radius:var(--radius-sm);">
+                <div style="margin-bottom:0.7rem;">
+                  <label for="demoEmail" style="display:block;font-weight:600;margin-bottom:0.25rem;">Email của bạn:</label>
+                  <input class="demo-input" type="email" id="demoEmail" name="email" required placeholder="you@example.com">
+                </div>
+                <div style="margin-bottom:0.7rem;">
+                  <label for="demoTopic" style="display:block;font-weight:600;margin-bottom:0.25rem;">Chủ đề quan tâm:</label>
+                  <select class="demo-input" id="demoTopic" name="topic">
+                    <option value="tech">Công nghệ</option>
+                    <option value="fiction">Tiểu thuyết</option>
+                  </select>
+                </div>
+                <div style="margin-bottom:0.8rem;">
+                  <label style="cursor:pointer;display:flex;align-items:center;gap:0.45rem;">
+                    <input type="checkbox" name="agree" required>
+                    <span>Tôi đồng ý nhận email khuyến mãi</span>
+                  </label>
+                </div>
+                <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                  <button type="submit" class="btn btn-primary">Đăng ký</button>
+                  <button type="button" class="btn" onclick="loadPresetAndGo('form_newsletter')">🧪 Mở code Form trong Live Lab</button>
+                </div>
+              </form>
+              <div id="demoFormResult" class="info-box success" style="display:none;margin-top:0.65rem;"></div>
+            </div>
+
+            <div>
+              <h3>Kiến thức mở rộng Form</h3>
+              <ul>
+                <li><code>&lt;label for="id"&gt;</code> liên kết chặt với <code>&lt;input id="id"&gt;</code> giúp bấm vào nhãn sẽ focus vào ô nhập.</li>
+                <li><code>action</code> (địa chỉ nhận dữ liệu) &amp; <code>method</code>: <strong>GET</strong> (gắn trên URL, dùng tìm kiếm) vs <strong>POST</strong> (ẩn trong body, dùng đăng nhập/gửi dữ liệu).</li>
+                <li>Thuộc tính kiểm tra tự động (không cần JS): <code>required</code>, <code>minlength</code>, <code>maxlength</code>, <code>min</code>/<code>max</code>, <code>pattern</code>.</li>
+                <li><code>&lt;fieldset&gt;</code> &amp; <code>&lt;legend&gt;</code> giúp gom nhóm các trường liên quan trong form dài.</li>
+              </ul>
+            </div>
+          </div>
+
+          <h3>Bảng các loại &lt;input&gt; thường dùng (Gõ/chọn thử trực tiếp!) <span class="slide-badge">Slide 23</span></h3>
+          <div class="table-wrap">
+            <table class="styled">
+              <thead><tr><th>Type</th><th>Mục đích</th><th>Thử trực tiếp</th></tr></thead>
+              <tbody>
+                <tr><td><code>text</code></td><td>Nhập chuỗi ký tự ngắn (Họ tên)</td><td><input class="demo-input" type="text" placeholder="Nguyễn Văn A"></td></tr>
+                <tr><td><code>email</code></td><td>Nhập email, tự kiểm tra định dạng</td><td><input class="demo-input" type="email" placeholder="you@example.com"></td></tr>
+                <tr><td><code>password</code></td><td>Ẩn ký tự khi nhập (Mật khẩu)</td><td><input class="demo-input" type="password" value="123456"></td></tr>
+                <tr><td><code>checkbox</code></td><td>Chọn 1 hoặc nhiều tùy chọn</td><td><label><input type="checkbox" checked> Đồng ý điều khoản</label></td></tr>
+                <tr><td><code>radio</code></td><td>Chọn 1 trong nhiều tùy chọn</td><td><label><input type="radio" name="g" checked> Nam</label> <label><input type="radio" name="g"> Nữ</label></td></tr>
+                <tr><td><code>number</code></td><td>Nhập số (mở rộng)</td><td><input class="demo-input" type="number" min="1" max="100" value="12"></td></tr>
+                <tr><td><code>date</code></td><td>Chọn ngày tháng (mở rộng)</td><td><input class="demo-input" type="date" value="2026-12-29"></td></tr>
+                <tr><td><code>range</code></td><td>Thanh trượt chọn mức (mở rộng)</td><td><input class="demo-input" type="range" min="0" max="100" value="65"></td></tr>
+                <tr><td><code>color</code></td><td>Chọn mã màu (mở rộng)</td><td><input class="demo-input" type="color" value="#2563eb"></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Mục 6: Nhúng Media -->
+        <div class="section-card">
+          <h2>6. Nhúng Media (&lt;video&gt;, &lt;audio&gt;, &lt;iframe&gt;) <span class="slide-badge">Slide 21</span></h2>
+          <div class="grid-3">
+            <div class="trio-demo-card">
+              <strong>🔊 &lt;audio controls&gt;</strong>
+              <p style="font-size:0.84rem;color:var(--text-muted);">Thuộc tính: <code>controls</code>, <code>loop</code>, <code>muted</code>.</p>
+              <button class="btn btn-sm btn-primary" id="btnPlayTone">▶️ Phát âm thanh mẫu (Web Audio)</button>
+            </div>
+            <div class="trio-demo-card">
+              <strong>🎬 &lt;video controls poster&gt;</strong>
+              <div style="background:#0f172a;color:#e2e8f0;border-radius:8px;padding:0.9rem;text-align:center;margin-top:0.3rem;">
+                <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                <div style="font-size:0.78rem;margin-top:0.2rem;">Khung mô phỏng Video Player offline</div>
+              </div>
+            </div>
+            <div class="trio-demo-card">
+              <strong>🧩 &lt;iframe title="..." sandbox&gt;</strong>
+              <iframe title="Iframe Sandbox Demo" style="width:100%;height:78px;border:1px solid var(--border);border-radius:8px;background:#fff;" srcdoc="<body style='font-family:sans-serif;margin:8px;font-size:12px;color:#1d4ed8;'><b>Nội dung nhúng trong iframe</b><br>Dùng nhúng YouTube, Google Maps...</body>"></iframe>
+            </div>
+          </div>
+          <div class="code-wrap" data-preset="media_inputs">
+            <div class="code-head">
+              <span>Mẫu code chuẩn video, audio, iframe</span>
+              <div class="code-actions">
+                <button class="btn btn-sm btn-copy">📋 Copy</button>
+                <button class="btn btn-sm btn-primary btn-open-lab">🧪 Mở trong Live Lab</button>
+              </div>
+            </div>
+            <pre><code>&lt;audio controls&gt;
+  &lt;source src="gioi-thieu.mp3" type="audio/mpeg"&gt;
+  Trình duyệt không hỗ trợ thẻ audio.
+&lt;/audio&gt;
+&lt;video width="360" controls poster="poster.jpg"&gt;
+  &lt;source src="demo.mp4" type="video/mp4"&gt;
+  Trình duyệt không hỗ trợ thẻ video.
+&lt;/video&gt;
+&lt;iframe src="https://example.com" title="Bản đồ Bookstore" width="100%" height="220" loading="lazy"&gt;&lt;/iframe&gt;</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mục 7: Cheatsheet tra cứu nhanh -->
+      <div class="section-card" id="cheatsheet-sec">
+        <h2>🔎 Bảng tra cứu nhanh thẻ HTML (Cheatsheet)</h2>
+        <input class="demo-input" id="cheatsheetSearch" type="search" placeholder="Gõ tên thẻ hoặc từ khóa (vd: table, form, semantic, img, h1...)" style="margin-bottom:0.75rem;max-width:460px;">
+        <div class="table-wrap">
+          <table class="styled" id="cheatsheetTable">
+            <thead><tr><th>Thẻ</th><th>Học phần</th><th>Mô tả ngắn</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         TAB 2: LIVE CODE LAB
+         ======================================================= -->
+    <section id="tab-lab" class="tab-panel">
+      <div class="lab-toolbar">
+        <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
+          <label for="presetSelect" style="font-weight:700;font-size:0.86rem;">Mẫu code:</label>
+          <select class="demo-input" id="presetSelect" style="width:auto;min-width:240px;"></select>
+          <button class="btn btn-primary btn-sm" id="btnRunLab">▶️ Chạy lại</button>
+          <label style="font-size:0.82rem;cursor:pointer;display:flex;align-items:center;gap:0.3rem;">
+            <input type="checkbox" id="chkAutoRun" checked> Auto-run
+          </label>
+        </div>
+        <div style="display:flex;gap:0.4rem;flex-wrap:wrap;align-items:center;">
+          <button class="btn btn-sm vp-btn active" data-vp="100%">🖥️ Desktop</button>
+          <button class="btn btn-sm vp-btn" data-vp="768px">📱 Tablet</button>
+          <button class="btn btn-sm vp-btn" data-vp="375px">📲 Mobile</button>
+          <button class="btn btn-sm" id="btnToggleLayout">⬌ Bố cục</button>
+          <button class="btn btn-sm" id="btnDownloadHtml">⬇️ Tải .html</button>
+        </div>
+      </div>
+
+      <div class="lab-split" id="labSplit">
+        <div class="lab-pane lab-editor-pane">
+          <div class="lab-pane-head">
+            <span>Editor HTML / CSS / JS</span>
+            <div style="display:flex;gap:0.35rem;">
+              <button class="btn btn-sm" id="btnCopyLab">📋 Copy</button>
+              <button class="btn btn-sm" id="btnResetLab">↺ Reset</button>
+            </div>
+          </div>
+          <div class="editor-area-wrap">
+            <div class="line-nums" id="labLineNums">1</div>
+            <textarea class="code-editor" id="labEditor" spellcheck="false" aria-label="Trình soạn thảo mã HTML"></textarea>
+          </div>
+          <div class="tag-analyzer" id="tagAnalyzer"></div>
+        </div>
+
+        <div class="lab-pane">
+          <div class="lab-pane-head">
+            <span>Xem trước trực tiếp (Preview)</span>
+            <span id="vpLabel" class="pill">100% Desktop</span>
+          </div>
+          <div class="preview-stage">
+            <iframe id="labPreview" class="preview-frame" title="Xem trước mã HTML"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         TAB 3: THỰC HÀNH & LAB TIMER
+         ======================================================= -->
+    <section id="tab-practice" class="tab-panel">
+      <div class="section-card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
+        <div>
+          <h2 style="margin:0;">⏱️ Classroom Lab Timer</h2>
+          <p style="margin:0.2rem 0 0;color:var(--text-muted);">Đồng hồ đếm ngược cho bài thực hành trên lớp &amp; chấm bài.</p>
+          <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-top:0.6rem;">
+            <button class="btn btn-sm" onclick="setTimerMinutes(45)">45p Thực hành</button>
+            <button class="btn btn-sm" onclick="setTimerMinutes(15)">15p Chấm/Nhận xét</button>
+            <button class="btn btn-sm" onclick="setTimerMinutes(10)">10p Demo</button>
+          </div>
+        </div>
+        <div style="text-align:center;">
+          <div class="timer-display" id="labTimerDisplay">45:00</div>
+          <div style="display:flex;gap:0.45rem;justify-content:center;margin-top:0.4rem;">
+            <button class="btn btn-primary btn-sm" id="btnTimerStart">▶️ Bắt đầu</button>
+            <button class="btn btn-sm" id="btnTimerPause">⏸️ Tạm dừng</button>
+            <button class="btn btn-sm" id="btnTimerReset">↺ Đặt lại</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="section-card">
+          <h2>Bài tập lớp HTML-1: Trang giới thiệu bản thân <span class="slide-badge">Slide 12</span></h2>
+          <p>Thời gian: <strong>45 phút thực hành + 15 phút chấm</strong>.</p>
+          <div class="checklist" data-checklist="p1">
+            <label><input type="checkbox" value="1"><span>Yêu cầu 1: Heading tên và chức danh (<code>&lt;h1&gt;</code>, <code>&lt;h2&gt;</code>)</span></label>
+            <label><input type="checkbox" value="2"><span>Yêu cầu 2: Đoạn văn mô tả ngắn về bản thân (<code>&lt;p&gt;</code>)</span></label>
+            <label><input type="checkbox" value="3"><span>Yêu cầu 3: Danh sách kỹ năng dạng bullet (<code>&lt;ul&gt;/&lt;li&gt;</code>)</span></label>
+            <label><input type="checkbox" value="4"><span>Yêu cầu 4: Ảnh đại diện có thuộc tính <code>alt</code> (<code>&lt;img&gt;</code>)</span></label>
+            <label><input type="checkbox" value="5"><span>Yêu cầu 5: Liên kết đến mạng xã hội / GitHub (<code>&lt;a&gt;</code>)</span></label>
+            <label><input type="checkbox" value="6"><span>Yêu cầu 6 (nâng cao): Bảng thông tin liên hệ (<code>&lt;table&gt;</code>)</span></label>
+          </div>
+          <button class="btn btn-primary btn-sm" style="margin-top:0.6rem;" onclick="loadPresetAndGo('bt1_profile')">🧪 Mở code mẫu trong Live Lab</button>
+        </div>
+
+        <div class="section-card">
+          <h2>Bài tập về nhà HTML-1: Giới thiệu Bookstore Online <span class="slide-badge">Slide 13</span></h2>
+          <p>Dựng trang giới thiệu 1 cửa hàng sách — dữ liệu này sẽ dùng xuyên suốt khóa học.</p>
+          <div class="checklist" data-checklist="p2">
+            <label><input type="checkbox" value="1"><span>Có tên cửa hàng, mô tả, ảnh và bảng giá tham khảo</span></label>
+            <label><input type="checkbox" value="2"><span>Tối thiểu sử dụng: heading, list, link, image, table</span></label>
+            <label><input type="checkbox" value="3"><span>Chuẩn bị dữ liệu chủ đề <strong>"Bookstore Online"</strong></span></label>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <h2>Bài tập lớp HTML-2: Landing page Bookstore Semantic <span class="slide-badge">Slide 25</span></h2>
+          <div class="checklist" data-checklist="p3">
+            <label><input type="checkbox" value="1"><span><code>&lt;header&gt;</code> có logo/tên site + <code>&lt;nav&gt;</code> menu (trang chủ, sách, liên hệ)</span></label>
+            <label><input type="checkbox" value="2"><span><code>&lt;main&gt;</code> chứa 1 section giới thiệu + 1 section sách (dùng <code>&lt;article&gt;</code> cho mỗi sách)</span></label>
+            <label><input type="checkbox" value="3"><span><code>&lt;aside&gt;</code> hiển thị sách bán chạy (tùy chọn nâng cao)</span></label>
+            <label><input type="checkbox" value="4"><span><code>&lt;footer&gt;</code> có thông tin bản quyền</span></label>
+            <label><input type="checkbox" value="5"><span>Form liên hệ: họ tên, email, nội dung tin nhắn, nút gửi (có <code>required</code>)</span></label>
+          </div>
+          <button class="btn btn-primary btn-sm" style="margin-top:0.6rem;" onclick="loadPresetAndGo('bt2_bookstore')">🧪 Mở code mẫu trong Live Lab</button>
+        </div>
+
+        <div class="section-card">
+          <h2>Bài tập về nhà HTML-2: Hoàn thiện trang chủ Bookstore <span class="slide-badge">Slide 26</span></h2>
+          <div class="checklist" data-checklist="p4">
+            <label><input type="checkbox" value="1"><span>Hoàn thiện header, danh sách sách semantic</span></label>
+            <label><input type="checkbox" value="2"><span>Có form đăng ký nhận tin (email, select, checkbox, submit)</span></label>
+            <label><input type="checkbox" value="3"><span>Đảm bảo dùng đúng thẻ semantic — không dùng <code>&lt;div&gt;</code> cho mọi thứ</span></label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         TAB 4: THỬ THÁCH CODE TỰ CHẤM (5 BÀI)
+         ======================================================= -->
+    <section id="tab-challenge" class="tab-panel">
+      <div class="section-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;">
+          <div>
+            <h2 style="margin:0;">🎯 Thử thách Code HTML tự chấm (Auto-Check)</h2>
+            <p style="margin:0.2rem 0 0;color:var(--text-muted);">Gõ code trực tiếp và bấm "Kiểm tra tự động" (phân tích bằng <code>DOMParser</code>).</p>
+          </div>
+          <span class="pill pill-success" id="challengeProgress">Hoàn thành: 0 / 5</span>
+        </div>
+        <div class="filter-bar" id="challengeTabs" style="margin-top:0.9rem;margin-bottom:0;"></div>
+      </div>
+
+      <div class="section-card">
+        <h3 id="chTitle" style="margin-top:0;"></h3>
+        <p id="chDesc"></p>
+        <div class="grid-2">
+          <div>
+            <textarea class="code-editor" id="chEditor" style="width:100%;min-height:250px;border-radius:var(--radius-sm);border:1px solid var(--border);" spellcheck="false"></textarea>
+            <div style="display:flex;gap:0.45rem;flex-wrap:wrap;margin-top:0.65rem;">
+              <button class="btn btn-primary btn-sm" id="btnCheckChallenge">✅ Kiểm tra tự động</button>
+              <button class="btn btn-sm" id="btnHintChallenge">💡 Xem gợi ý</button>
+              <button class="btn btn-sm" id="btnSolChallenge">👁️ Đáp án mẫu</button>
+            </div>
+          </div>
+          <div>
+            <div id="chResult" class="info-box" style="margin-top:0;">Bấm <strong>"Kiểm tra tự động"</strong> để xem kết quả chấm từng tiêu chí.</div>
+            <iframe id="chPreview" title="Xem trước thử thách" style="width:100%;height:175px;border:1px solid var(--border);border-radius:var(--radius-sm);background:#fff;"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         TAB 5: KIỂM TRA TRẮC NGHIỆM (30 CÂU)
+         ======================================================= -->
+    <section id="tab-quiz" class="tab-panel">
+      <!-- Màn hình cấu hình bài thi -->
+      <div class="section-card" id="quizSetup">
+        <h2>📝 Kiểm tra trắc nghiệm — Buổi 1 (HTML-1 &amp; HTML-2)</h2>
+        <div class="grid-3" style="margin-top:0.75rem;">
+          <div>
+            <label style="font-weight:600;font-size:0.86rem;">Họ và tên sinh viên</label>
+            <input class="demo-input" id="stuName" placeholder="VD: Nguyễn Văn A">
+          </div>
+          <div>
+            <label style="font-weight:600;font-size:0.86rem;">MSSV</label>
+            <input class="demo-input" id="stuId" placeholder="VD: 22110001">
+          </div>
+          <div>
+            <label style="font-weight:600;font-size:0.86rem;">Lớp</label>
+            <input class="demo-input" id="stuClass" placeholder="VD: CNTT-K22">
+          </div>
+        </div>
+        <div class="grid-2" style="margin-top:0.85rem;">
+          <div>
+            <label style="font-weight:600;font-size:0.86rem;">Phạm vi đề thi</label>
+            <select class="demo-input" id="quizScope">
+              <option value="all">Tất cả (30 câu: HTML-1 &amp; HTML-2)</option>
+              <option value="html1">Chỉ HTML-1 (15 câu)</option>
+              <option value="html2">Chỉ HTML-2 (15 câu)</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-weight:600;font-size:0.86rem;">Chế độ làm bài</label>
+            <select class="demo-input" id="quizMode">
+              <option value="exam">Kiểm tra tính giờ (15 phút, tự nộp)</option>
+              <option value="practice">Luyện tập (xem giải thích ngay)</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:flex;gap:1.2rem;flex-wrap:wrap;margin-top:0.85rem;font-size:0.9rem;">
+          <label><input type="checkbox" id="chkShuffleQ" checked> Xáo trộn câu hỏi</label>
+          <label><input type="checkbox" id="chkShuffleOpt" checked> Xáo trộn đáp án A/B/C/D</label>
+        </div>
+        <div style="margin-top:1rem;">
+          <button class="btn btn-primary" id="btnStartQuiz">🚀 Bắt đầu làm bài</button>
+        </div>
+      </div>
+
+      <!-- Màn hình đang làm bài / kết quả -->
+      <div id="quizRunWrap" style="display:none;">
+        <div class="quiz-sticky-bar">
+          <div>
+            <strong id="quizTimerBadge" class="pill pill-warning" style="font-size:0.9rem;">⏱️ 15:00</strong>
+            <span id="quizProgressText" style="margin-left:0.5rem;font-size:0.88rem;font-weight:600;">Đã làm: 0/30</span>
+          </div>
+          <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+            <button class="btn btn-success btn-sm" id="btnSubmitQuiz">✅ Nộp bài</button>
+            <button class="btn btn-sm" id="btnRestartQuiz">↺ Làm lại đề mới</button>
+          </div>
+        </div>
+
+        <!-- Phiếu điểm sau khi nộp -->
+        <div class="section-card" id="quizScoreCard" style="display:none;"></div>
+
+        <div class="section-card no-print">
+          <div class="q-nav-grid" id="qNavGrid"></div>
+        </div>
+
+        <div id="quizQuestionsList"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script>
+    /* =========================================================
+       HELPER UTILITIES (Toast, Copy, Sound, Storage)
+       ========================================================= */
+    function showToast(msg, type = 'info') {
+      const box = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = 'toast ' + type;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => { el.remove(); }, 2800);
+    }
+
+    function copyText(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Đã sao chép code vào clipboard!', 'success');
+      } catch (e) {
+        showToast('Không thể sao chép tự động.', 'error');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function playBeep(freq = 660, duration = 0.25) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
+        osc.stop(ctx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function saveLS(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+    function loadLS(k, fb) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch (e) { return fb; } }
+
+    /* =========================================================
+       1. NAVIGATION, THEME & FOCUS MODE
+       ========================================================= */
+    function switchTab(tabId) {
+      document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabId));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    const btnTheme = document.getElementById('btnTheme');
+    let dark = loadLS('buoi1_dark', false);
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      btnTheme.textContent = dark ? '☀️ Sáng' : '🌙 Tối';
+    }
+    applyTheme();
+    btnTheme.addEventListener('click', () => { dark = !dark; saveLS('buoi1_dark', dark); applyTheme(); });
+
+    document.getElementById('btnFocus').addEventListener('click', (e) => {
+      document.body.classList.toggle('focus-mode');
+      e.currentTarget.textContent = document.body.classList.contains('focus-mode') ? '↩️ Thoát trình chiếu' : '📽️ Trình chiếu';
+    });
+
+    /* Lesson filter */
+    document.querySelectorAll('.lesson-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.lesson-filter').forEach(b => b.classList.remove('btn-primary'));
+        btn.classList.add('btn-primary');
+        const f = btn.dataset.filter;
+        document.querySelectorAll('.lesson-part').forEach(part => {
+          part.style.display = (f === 'all' || part.dataset.part === f) ? 'block' : 'none';
+        });
+      });
+    });
+
+    /* =========================================================
+       2. INTERACTIVE DEMOS IN LESSON TAB
+       ========================================================= */
+    const toggleCss = document.getElementById('toggleCss');
+    const toggleJs = document.getElementById('toggleJs');
+    const trioBook = document.getElementById('trioBook');
+    const trioHint = document.getElementById('trioHint');
+    let trioCart = 0;
+
+    function updateTrio() {
+      trioBook.classList.toggle('has-css', toggleCss.checked);
+      const parts = ['HTML'];
+      if (toggleCss.checked) parts.push('CSS');
+      if (toggleJs.checked) parts.push('JS');
+      trioHint.innerHTML = 'Đang bật: <strong>' + parts.join(' + ') + '</strong>.';
+    }
+    toggleCss.addEventListener('change', updateTrio);
+    toggleJs.addEventListener('change', updateTrio);
+    document.getElementById('trioAddBtn').addEventListener('click', () => {
+      if (!toggleJs.checked) {
+        showToast('JavaScript đang tắt — nút bấm không có tương tác!', 'error');
+        return;
+      }
+      trioCart++;
+      document.getElementById('trioCount').textContent = trioCart;
+      playBeep(780, 0.12);
+      showToast('Đã thêm sách vào giỏ hàng (' + trioCart + ')', 'success');
+    });
+
+    /* DOM Tree */
+    const domInfo = {
+      document: ['Document', 'Là nút gốc cao nhất của cây DOM đại diện cho toàn bộ tài liệu HTML mà trình duyệt tải về.'],
+      html: ['<html lang="vi">', 'Thẻ gốc bao toàn bộ nội dung trang. Thuộc tính lang="vi" giúp trình duyệt và công cụ tìm kiếm biết ngôn ngữ trang là tiếng Việt.'],
+      head: ['<head>', 'Chứa siêu dữ liệu (metadata): bảng mã UTF-8, viewport responsive, tiêu đề tab (<title>), liên kết CSS/JS.'],
+      meta: ['<meta charset="UTF-8">', 'Đảm bảo tiếng Việt có dấu hiển thị chính xác, không bị lỗi ký tự.'],
+      title: ['<title>', 'Tiêu đề hiển thị trên tab trình duyệt và khi lưu dấu trang (bookmark).'],
+      body: ['<body>', 'Chứa toàn bộ nội dung hiển thị trực quan cho người dùng (heading, văn bản, ảnh, bảng, form...).'],
+      h1: ['<h1>', 'Tiêu đề chính quan trọng nhất của trang. Mỗi trang chỉ nên có 1 thẻ <h1> chuẩn SEO.'],
+      p: ['<p>', 'Thẻ đoạn văn bản (paragraph), là thẻ dạng khối (block-level).']
+    };
+    document.querySelectorAll('.dom-node').forEach(node => {
+      node.addEventListener('click', () => {
+        document.querySelectorAll('.dom-node').forEach(n => n.classList.remove('active'));
+        node.classList.add('active');
+        const [title, desc] = domInfo[node.dataset.dom];
+        document.getElementById('domExplainBox').innerHTML = '<strong>Node: <code>' + title.replace(/</g,'&lt;').replace(/>/g,'&gt;') + '</code></strong><p style="margin:0.35rem 0 0;">' + desc + '</p>';
+      });
+    });
+
+    /* Wireframe Semantic */
+    const wfInfo = {
+      header: '<strong>&lt;header&gt;:</strong> Phần đầu trang hoặc của một section (logo, tên website Bookstore Online, thanh tìm kiếm).',
+      nav: '<strong>&lt;nav&gt;:</strong> Chứa các liên kết điều hướng chính (Trang chủ, Sách, Liên hệ).',
+      main: '<strong>&lt;main&gt;:</strong> Nội dung chính duy nhất của trang — chỉ xuất hiện 1 lần trên mỗi trang HTML.',
+      section: '<strong>&lt;section&gt;:</strong> Nhóm các nội dung liên quan theo từng chủ đề (vd: Giới thiệu, Sách nổi bật).',
+      article: '<strong>&lt;article&gt;:</strong> Nội dung độc lập có thể tái sử dụng riêng lẻ (một cuốn sách, một bài blog, tin tức).',
+      aside: '<strong>&lt;aside&gt;:</strong> Nội dung phụ bên lề như sidebar, danh sách sách bán chạy, quảng cáo.',
+      footer: '<strong>&lt;footer&gt;:</strong> Chân trang chứa bản quyền (&copy; 2026), liên hệ, liên kết mạng xã hội.'
+    };
+    document.querySelectorAll('.wf-box').forEach(box => {
+      box.addEventListener('click', (e) => {
+        e.stopPropagation();
+        document.querySelectorAll('.wf-box').forEach(b => b.classList.remove('active'));
+        box.classList.add('active');
+        document.getElementById('wfExplainBox').innerHTML = wfInfo[box.dataset.wf];
+      });
+    });
+
+    /* Newsletter Demo Form */
+    document.getElementById('demoNewsletterForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.currentTarget);
+      const data = { email: fd.get('email'), topic: fd.get('topic'), agree: fd.get('agree') === 'on' };
+      const res = document.getElementById('demoFormResult');
+      res.style.display = 'block';
+      res.innerHTML = '<strong>✅ Submit thành công (Native HTML5 Validation đã vượt qua)!</strong><br><code>' + JSON.stringify(data) + '</code>';
+      showToast('Đăng ký nhận tin thành công!', 'success');
+    });
+
+    document.getElementById('btnPlayTone').addEventListener('click', () => {
+      playBeep(523.25, 0.2);
+      setTimeout(() => playBeep(659.25, 0.2), 160);
+      setTimeout(() => playBeep(783.99, 0.3), 320);
+      showToast('Đang phát âm thanh mẫu bằng Web Audio API (offline).', 'info');
+    });
+
+    /* Cheatsheet */
+    const cheatsheetData = [
+      ['<!DOCTYPE html>', 'HTML-1', 'Khai báo chuẩn HTML5 ở dòng đầu tiên'],
+      ['<html lang="vi">', 'HTML-1', 'Thẻ gốc của tài liệu HTML'],
+      ['<head> / <body>', 'HTML-1', 'Metadata (head) và nội dung hiển thị (body)'],
+      ['<meta charset="UTF-8">', 'HTML-1', 'Hiển thị đúng tiếng Việt có dấu'],
+      ['<meta name="viewport">', 'HTML-1', 'Bắt buộc để responsive trên di động'],
+      ['<h1> – <h6>', 'HTML-1', 'Tiêu đề theo mức độ quan trọng giảm dần'],
+      ['<p>, <br>, <hr>', 'HTML-1', 'Đoạn văn, xuống dòng, đường kẻ ngang'],
+      ['<ul> / <ol> / <li>', 'HTML-1', 'Danh sách không thứ tự & có thứ tự'],
+      ['<a href target>', 'HTML-1', 'Tạo liên kết siêu văn bản'],
+      ['<img src alt>', 'HTML-1', 'Chèn hình ảnh (luôn có alt)'],
+      ['<table>, <thead>, <tbody>, <tfoot>, <tr>, <th>, <td>', 'HTML-1', 'Tạo bảng dữ liệu có cấu trúc'],
+      ['<header>, <nav>', 'HTML-2', 'Đầu trang & thanh điều hướng chính'],
+      ['<main>', 'HTML-2', 'Nội dung chính (chỉ 1 lần/trang)'],
+      ['<section>, <article>', 'HTML-2', 'Nhóm chủ đề & nội dung độc lập'],
+      ['<aside>, <footer>', 'HTML-2', 'Nội dung phụ & chân trang'],
+      ['<form>, <label>, <input>', 'HTML-2', 'Biểu mẫu nhập liệu người dùng'],
+      ['<select>, <option>, <textarea>', 'HTML-2', 'Dropdown chọn mục & ô nhập nhiều dòng'],
+      ['<video>, <audio>, <iframe>', 'HTML-2', 'Nhúng đa phương tiện & trang ngoài']
+    ];
+    function renderCheatsheet(q = '') {
+      const tb = document.querySelector('#cheatsheetTable tbody');
+      const kw = q.trim().toLowerCase();
+      tb.innerHTML = cheatsheetData
+        .filter(r => !kw || r.join(' ').toLowerCase().includes(kw))
+        .map(r => '<tr><td><code>' + r[0].replace(/</g,'&lt;').replace(/>/g,'&gt;') + '</code></td><td><span class="pill">' + r[1] + '</span></td><td>' + r[2] + '</td></tr>')
+        .join('');
+    }
+    renderCheatsheet();
+    document.getElementById('cheatsheetSearch').addEventListener('input', e => renderCheatsheet(e.target.value));
+
+    /* =========================================================
+       3. LIVE CODE LAB & PRESETS
+       ========================================================= */
+    const PRESETS = {
+      hello: {
+        name: '1. Cấu trúc HTML5 chuẩn (Hello HTML)',
+        code: `<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trang giới thiệu</title>
+</head>
+<body style="font-family:sans-serif;padding:20px;">
+  <h1>Xin chào, đây là trang HTML đầu tiên!</h1>
+  <p>Hãy thử sửa dòng chữ này để xem kết quả cập nhật ngay.</p>
+</body>
+</html>`
+      },
+      profile_basic: {
+        name: '2. Heading, List, Link (Nguyễn Văn A)',
+        code: `<!DOCTYPE html>
+<html lang="vi">
+<head><meta charset="UTF-8"><title>Hồ sơ</title></head>
+<body style="font-family:sans-serif;padding:20px;">
+  <h1>Nguyễn Văn A</h1>
+  <h2>Sinh viên CNTT</h2>
+  <p>Tôi đang học lập trình web tại trường ABC.</p>
+  <h3>Kỹ năng của tôi</h3>
+  <ul>
+    <li>HTML &amp; CSS</li>
+    <li>JavaScript cơ bản</li>
+    <li>Thiết kế responsive</li>
+  </ul>
+  <a href="https://github.com" target="_blank" rel="noopener noreferrer">Xem GitHub của tôi</a>
+</body>
+</html>`
+      },
+      table_books: {
+        name: '3. Bảng dữ liệu sách (thead/tbody/tfoot)',
+        code: `<!DOCTYPE html>
+<html lang="vi">
+<head><meta charset="UTF-8"><style>
+  body { font-family:sans-serif; padding:20px; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { border:1px solid #cbd5e1; padding:10px; text-align:left; }
+  thead { background:#dbeafe; }
+  tfoot { background:#f1f5f9; font-weight:bold; }
+</style></head>
+<body>
+  <table>
+    <caption><h2>Danh mục sách Bookstore Online</h2></caption>
+    <thead><tr><th>Sản phẩm</th><th>Giá</th><th>Số lượng</th></tr></thead>
+    <tbody>
+      <tr><td>Sách Lập trình Web</td><td>150,000đ</td><td>12</td></tr>
+      <tr><td>Sách React Native</td><td>180,000đ</td><td>8</td></tr>
+      <tr><td>Sách TypeScript</td><td>160,000đ</td><td>15</td></tr>
+    </tbody>
+    <tfoot><tr><td colspan="2">Tổng tồn kho</td><td>35 cuốn</td></tr></tfoot>
+  </table>
+</body>
+</html>`
+      },
+      bt1_profile: {
+        name: '4. Bài tập 1: Trang giới thiệu bản thân (đủ 6 yêu cầu)',
+        code: `<!DOCTYPE html>
+<html lang="vi">
+<head><meta charset="UTF-8"><style>
+  body { font-family:sans-serif; max-width:680px; margin:20px auto; padding:16px; line-height:1.6; }
+  table { width:100%; border-collapse:collapse; margin-top:10px; }
+  th, td { border:1px solid #cbd5e1; padding:8px; text-align:left; }
+</style></head>
+<body>
+  <svg width="72" height="72" viewBox="0 0 72 72" role="img" aria-label="Ảnh đại diện Nguyễn Văn A">
+    <circle cx="36" cy="36" r="36" fill="#2563eb"/>
+    <circle cx="36" cy="28" r="13" fill="#fff"/>
+    <path d="M14 60c4-12 12-16 22-16s18 4 22 16" fill="#fff"/>
+  </svg>
+  <h1>Nguyễn Văn A</h1>
+  <h2>Sinh viên CNTT</h2>
+  <p>Tôi yêu thích phát triển giao diện web hiện đại, chuẩn SEO và thân thiện với người dùng.</p>
+  <h3>Kỹ năng</h3>
+  <ul>
+    <li>HTML5 &amp; CSS3</li>
+    <li>JavaScript ES6</li>
+    <li>Responsive Web Design</li>
+  </ul>
+  <p><a href="https://github.com" target="_blank" rel="noopener noreferrer">Xem GitHub của tôi</a></p>
+  <h3>Thông tin liên hệ</h3>
+  <table>
+    <thead><tr><th>Kênh</th><th>Địa chỉ</th></tr></thead>
+    <tbody>
+      <tr><td>Email</td><td>nguyenvana@example.com</td></tr>
+      <tr><td>Điện thoại</td><td>0901 234 567</td></tr>
+    </tbody>
+  </table>
+</body>
+</html>`
+      },
+      semantic_basic: {
+        name: '5. Layout Semantic HTML5 (Bookstore Online)',
+        code: `<!DOCTYPE html>
+<html lang="vi">
+<head><meta charset="UTF-8"><style>
+  body { font-family:sans-serif; margin:0; }
+  header, footer { background:#1e293b; color:#fff; padding:14px 20px; }
+  nav a { color:#93c5fd; margin-right:12px; text-decoration:none; }
+  main { padding:20px; min-height:180px; }
+</style></head>
+<body>
+  <header>
+    <h1>Bookstore Online</h1>
+    <nav>
+      <a href="#home">Trang chủ</a>
+      <a href="#books">Sách</a>
+      <a href="#contact">Liên hệ</a>
+    </nav>
+  </header>
+  <main>
+    <section id="books">
+      <h2>Sách nổi bật</h2>
+      <p>Danh sách các đầu sách công nghệ và kỹ năng mới nhất 2026.</p>
+    </section>
+  </main>
+  <footer>
+    <p>&copy; 2026 Bookstore Online</p>
+  </footer>
+</body>
+</html>`
+      },
+      form_newsletter: {
+        name: '6. Form đăng ký nhận tin Bookstore (Validation)',
+        code: `<!DOCTYPE html>
+<html lang="vi">
+<head><meta charset="UTF-8"><style>
+  body { font-family:sans-serif; padding:20px; background:#f8fafc; }
+  form { max-width:400px; background:#fff; padding:18px; border-radius:10px; border:1px solid #cbd5e1; }
+  label { display:block; margin:10px 0 4px; font-weight:600; }
+  input[type=email], select { width:100%; padding:8px; box-sizing:border-box; border:1px solid #94a3b8; border-radius:6px; }
+  button { margin-top:14px; background:#2563eb; color:#fff; border:none; padding:10px 16px; border-radius:6px; cursor:pointer; }
+</style></head>
+<body>
+  <form>
+    <h2>Đăng ký nhận tin Bookstore</h2>
+    <label for="email">Email của bạn:</label>
+    <input type="email" id="email" name="email" required placeholder="you@example.com">
+    <label for="topic">Chủ đề quan tâm:</label>
+    <select id="topic" name="topic">
+      <option value="tech">Công nghệ</option>
+      <option value="fiction">Tiểu thuyết</option>
+    </select>
+    <label style="font-weight:normal;">
+      <input type="checkbox" name="agree" required> Tôi đồng ý nhận email khuyến mãi
+    </label>
+    <button type="submit">Đăng ký</button>
+  </form>
+</body>
+</html>`
+      },
+      media_inputs: {
+        name: '7. Media (video, audio, iframe)',
+        code: `<!DOCTYPE html>
+<html lang="vi">
+<head><meta charset="UTF-8"></head>
+<body style="font-family:sans-serif;padding:20px;">
+  <h2>Nhúng Media trong HTML5</h2>
+  <p><strong>Audio:</strong></p>
+  <audio controls><source src="gioi-thieu.mp3" type="audio/mpeg">Không hỗ trợ audio.</audio>
+  <p><strong>Iframe Sandbox:</strong></p>
+  <iframe title="Demo nhúng" width="100%" height="110" srcdoc="<h3>Xin chào từ iframe!</h3><p>Dùng nhúng YouTube, Google Maps...</p>"></iframe>
+</body>
+</html>`
+      },
+      bt2_bookstore: {
+        name: '8. Bài tập 2: Landing page Bookstore hoàn chỉnh',
+        code: `<!DOCTYPE html>
+<html lang="vi">
+<head><meta charset="UTF-8"><style>
+  body { font-family:sans-serif; margin:0; background:#f8fafc; color:#0f172a; }
+  header { background:#1d4ed8; color:#fff; padding:14px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; }
+  nav a { color:#fff; margin-left:14px; text-decoration:none; font-weight:600; }
+  .layout { display:grid; grid-template-columns:2.2fr 1fr; gap:16px; padding:20px; max-width:960px; margin:auto; }
+  article, aside, .contact { background:#fff; padding:14px; border-radius:10px; border:1px solid #e2e8f0; margin-bottom:12px; }
+  input, textarea { width:100%; padding:8px; margin:4px 0 10px; box-sizing:border-box; border:1px solid #cbd5e1; border-radius:6px; }
+  button { background:#2563eb; color:#fff; border:none; padding:9px 16px; border-radius:6px; cursor:pointer; }
+  footer { text-align:center; padding:14px; background:#0f172a; color:#cbd5e1; }
+  @media(max-width:680px){ .layout{ grid-template-columns:1fr; } }
+</style></head>
+<body>
+  <header>
+    <h1>📚 Bookstore Online</h1>
+    <nav><a href="#home">Trang chủ</a><a href="#books">Sách</a><a href="#contact">Liên hệ</a></nav>
+  </header>
+  <div class="layout">
+    <main id="home">
+      <section id="books">
+        <h2>Sách nổi bật</h2>
+        <article><h3>Lập trình Web HTML5</h3><p>Giá: <strong>150,000đ</strong></p></article>
+        <article><h3>React Native Thực chiến</h3><p>Giá: <strong>180,000đ</strong></p></article>
+      </section>
+      <section id="contact" class="contact">
+        <h2>Liên hệ</h2>
+        <form>
+          <label>Họ tên <input type="text" required placeholder="Nguyễn Văn A"></label>
+          <label>Email <input type="email" required placeholder="you@example.com"></label>
+          <label>Nội dung <textarea rows="3" required></textarea></label>
+          <button type="submit">Gửi liên hệ</button>
+        </form>
+      </section>
+    </main>
+    <aside>
+      <h3>🔥 Bán chạy nhất</h3>
+      <ol><li>Lập trình Web</li><li>TypeScript</li><li>React Native</li></ol>
+    </aside>
+  </div>
+  <footer><p>&copy; 2026 Bookstore Online</p></footer>
+</body>
+</html>`
+      }
+    };
+
+    const presetSelect = document.getElementById('presetSelect');
+    const labEditor = document.getElementById('labEditor');
+    const labPreview = document.getElementById('labPreview');
+    const labLineNums = document.getElementById('labLineNums');
+    let currentPresetKey = 'hello';
+
+    Object.entries(PRESETS).forEach(([k, v]) => {
+      const opt = document.createElement('option');
+      opt.value = k;
+      opt.textContent = v.name;
+      presetSelect.appendChild(opt);
+    });
+
+    function updateLineNums() {
+      const lines = labEditor.value.split('\n').length;
+      labLineNums.textContent = Array.from({ length: lines }, (_, i) => i + 1).join('\n');
+    }
+
+    function analyzeTags(html) {
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      const h1 = doc.querySelectorAll('h1').length;
+      const imgs = Array.from(doc.querySelectorAll('img'));
+      const noAlt = imgs.filter(i => !i.hasAttribute('alt') || i.getAttribute('alt').trim() === '').length;
+      const counts = [
+        ['<h1>', h1, h1 === 1 ? 'ok' : (h1 > 1 ? 'warn' : '')],
+        ['<header>', doc.querySelectorAll('header').length, ''],
+        ['<nav>', doc.querySelectorAll('nav').length, ''],
+        ['<main>', doc.querySelectorAll('main').length, doc.querySelectorAll('main').length > 1 ? 'warn' : ''],
+        ['<section>', doc.querySelectorAll('section').length, ''],
+        ['<article>', doc.querySelectorAll('article').length, ''],
+        ['<footer>', doc.querySelectorAll('footer').length, ''],
+        ['<label>', doc.querySelectorAll('label').length, ''],
+        ['<div>', doc.querySelectorAll('div').length, ''],
+        ['<img> thiếu alt', noAlt, noAlt > 0 ? 'warn' : 'ok']
+      ];
+      document.getElementById('tagAnalyzer').innerHTML = counts
+        .map(([t, c, cls]) => `<span class="stat-chip ${cls}">${t.replace(/</g,'&lt;').replace(/>/g,'&gt;')}: ${c}</span>`)
+        .join('');
+    }
+
+    function runLab() {
+      labPreview.srcdoc = labEditor.value;
+      updateLineNums();
+      analyzeTags(labEditor.value);
+    }
+
+    function loadPreset(key) {
+      currentPresetKey = key;
+      presetSelect.value = key;
+      labEditor.value = PRESETS[key].code;
+      runLab();
+    }
+    window.loadPresetAndGo = function(key) {
+      loadPreset(key);
+      switchTab('lab');
+      showToast('Đã nạp mẫu code vào Live Code Lab!', 'success');
+    };
+
+    loadPreset('hello');
+    presetSelect.addEventListener('change', e => loadPreset(e.target.value));
+    document.getElementById('btnRunLab').addEventListener('click', runLab);
+    document.getElementById('btnResetLab').addEventListener('click', () => loadPreset(currentPresetKey));
+    document.getElementById('btnCopyLab').addEventListener('click', () => copyText(labEditor.value));
+    document.getElementById('btnToggleLayout').addEventListener('click', () => {
+      document.getElementById('labSplit').classList.toggle('vertical');
+    });
+    document.getElementById('btnDownloadHtml').addEventListener('click', () => {
+      const blob = new Blob([labEditor.value], { type: 'text/html;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = currentPresetKey + '.html';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    let labTimer;
+    labEditor.addEventListener('input', () => {
+      updateLineNums();
+      if (document.getElementById('chkAutoRun').checked) {
+        clearTimeout(labTimer);
+        labTimer = setTimeout(runLab, 260);
+      }
+    });
+    labEditor.addEventListener('scroll', () => { labLineNums.scrollTop = labEditor.scrollTop; });
+    labEditor.addEventListener('keydown', (e) => {
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        const s = labEditor.selectionStart, end = labEditor.selectionEnd;
+        labEditor.value = labEditor.value.slice(0, s) + '  ' + labEditor.value.slice(end);
+        labEditor.selectionStart = labEditor.selectionEnd = s + 2;
+      }
+    });
+
+    document.querySelectorAll('.vp-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.vp-btn').forEach(b => b.classList.remove('active', 'btn-primary'));
+        btn.classList.add('active', 'btn-primary');
+        labPreview.style.width = btn.dataset.vp;
+        document.getElementById('vpLabel').textContent = btn.textContent;
+      });
+    });
+
+    /* Copy & Open Lab buttons inside Lesson code blocks */
+    document.querySelectorAll('.code-wrap').forEach(wrap => {
+      const copyBtn = wrap.querySelector('.btn-copy');
+      const labBtn = wrap.querySelector('.btn-open-lab');
+      const pre = wrap.querySelector('pre');
+      if (copyBtn) copyBtn.addEventListener('click', () => copyText(pre.textContent));
+      if (labBtn && wrap.dataset.preset) {
+        labBtn.addEventListener('click', () => loadPresetAndGo(wrap.dataset.preset));
+      }
+    });
+
+    /* =========================================================
+       4. LAB TIMER & CHECKLISTS
+       ========================================================= */
+    let timerSeconds = 45 * 60;
+    let timerBase = 45 * 60;
+    let timerInt = null;
+    const timerDisp = document.getElementById('labTimerDisplay');
+
+    function renderTimer() {
+      const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+      const s = String(timerSeconds % 60).padStart(2, '0');
+      timerDisp.textContent = m + ':' + s;
+      timerDisp.classList.toggle('urgent', timerSeconds > 0 && timerSeconds <= 120);
+    }
+    window.setTimerMinutes = function(min) {
+      clearInterval(timerInt); timerInt = null;
+      timerBase = min * 60; timerSeconds = timerBase;
+      renderTimer();
+    };
+    document.getElementById('btnTimerStart').addEventListener('click', () => {
+      if (timerInt) return;
+      timerInt = setInterval(() => {
+        if (timerSeconds > 0) { timerSeconds--; renderTimer(); }
+        else { clearInterval(timerInt); timerInt = null; playBeep(880, 0.5); showToast('⏰ Đã hết giờ thực hành!', 'success'); }
+      }, 1000);
+    });
+    document.getElementById('btnTimerPause').addEventListener('click', () => { clearInterval(timerInt); timerInt = null; });
+    document.getElementById('btnTimerReset').addEventListener('click', () => { clearInterval(timerInt); timerInt = null; timerSeconds = timerBase; renderTimer(); });
+
+    /* Persist checklists */
+    const savedChecks = loadLS('buoi1_checks', {});
+    document.querySelectorAll('.checklist').forEach(list => {
+      const id = list.dataset.checklist;
+      list.querySelectorAll('input[type="checkbox"]').forEach(chk => {
+        const key = id + '_' + chk.value;
+        if (savedChecks[key]) chk.checked = true;
+        chk.addEventListener('change', () => {
+          savedChecks[key] = chk.checked;
+          saveLS('buoi1_checks', savedChecks);
+        });
+      });
+    });
+
+    /* =========================================================
+       5. CODING CHALLENGES (AUTO-CHECK)
+       ========================================================= */
+    const CHALLENGES = [
+      {
+        title: 'Bài 1: Cấu trúc HTML5 chuẩn',
+        desc: 'Tạo tài liệu có <!DOCTYPE html>, <html lang="vi">, <meta charset="UTF-8">, <title> và <h1>.',
+        starter: '<!DOCTYPE html>\n<html>\n<head>\n</head>\n<body>\n</body>\n</html>',
+        hint: 'Đừng quên lang="vi" trên thẻ html, meta charset="UTF-8", thẻ <title> và <h1> bên trong <body>.',
+        solution: '<!DOCTYPE html>\n<html lang="vi">\n<head>\n  <meta charset="UTF-8">\n  <title>Xin chào HTML5</title>\n</head>\n<body>\n  <h1>Xin chào thế giới!</h1>\n</body>\n</html>',
+        check: (code, doc) => [
+          ['Có khai báo <!DOCTYPE html>', /<!doctype\s+html>/i.test(code)],
+          ['Có <html lang="vi">', (doc.documentElement.getAttribute('lang') || '').toLowerCase() === 'vi'],
+          ['Có <meta charset="UTF-8">', !!doc.querySelector('meta[charset]')],
+          ['Có <title> không rỗng', !!(doc.querySelector('title') && doc.querySelector('title').textContent.trim())],
+          ['Có thẻ <h1>', !!doc.querySelector('h1')]
+        ]
+      },
+      {
+        title: 'Bài 2: Hồ sơ mini',
+        desc: 'Gồm <h1>, <h2>, <p>, <ul> có ít nhất 3 <li>, và <a href="..." target="_blank">.',
+        starter: '<h1>Nguyễn Văn A</h1>\n',
+        hint: 'Thêm thẻ h2, p, ul chứa 3 thẻ li và thẻ a có href và target="_blank".',
+        solution: '<h1>Nguyễn Văn A</h1>\n<h2>Sinh viên CNTT</h2>\n<p>Đam mê lập trình web.</p>\n<ul>\n  <li>HTML</li><li>CSS</li><li>JavaScript</li>\n</ul>\n<a href="https://github.com" target="_blank">GitHub</a>',
+        check: (code, doc) => [
+          ['Có <h1> và <h2>', !!doc.querySelector('h1') && !!doc.querySelector('h2')],
+          ['Có <p>', !!doc.querySelector('p')],
+          ['Có <ul> chứa ít nhất 3 <li>', doc.querySelectorAll('ul li').length >= 3],
+          ['Có <a href target="_blank">', !!doc.querySelector('a[href][target="_blank"]')]
+        ]
+      },
+      {
+        title: 'Bài 3: Bảng danh mục sách',
+        desc: 'Tạo <table> có <thead>, <th>, ít nhất 3 dòng <tr> trong <tbody>, và <tfoot> có ô colspan.',
+        starter: '<table>\n  <thead><tr><th>Tên sách</th><th>Giá</th></tr></thead>\n  <tbody>\n  </tbody>\n</table>',
+        hint: 'Thêm ít nhất 3 dòng <tr> trong <tbody> và thêm <tfoot><tr><td colspan="2">Tổng</td></tr></tfoot>.',
+        solution: '<table>\n  <thead><tr><th>Tên sách</th><th>Giá</th></tr></thead>\n  <tbody>\n    <tr><td>Lập trình Web</td><td>150k</td></tr>\n    <tr><td>React Native</td><td>180k</td></tr>\n    <tr><td>TypeScript</td><td>160k</td></tr>\n  </tbody>\n  <tfoot><tr><td colspan="2">Tổng: 3 sách</td></tr></tfoot>\n</table>',
+        check: (code, doc) => [
+          ['Có <table>, <thead>, <th>', !!doc.querySelector('table thead th')],
+          ['Có ít nhất 3 dòng trong <tbody>', doc.querySelectorAll('table tbody tr').length >= 3],
+          ['Có <tfoot> chứa thuộc tính colspan', !!doc.querySelector('table tfoot [colspan]')]
+        ]
+      },
+      {
+        title: 'Bài 4: Semantic HTML5',
+        desc: 'Xây dựng layout đủ <header>, <nav>, <main> (chỉ 1), <section>, <article>, <footer> và không dùng <div id="header">.',
+        starter: '<div id="header">Bookstore</div>\n',
+        hint: 'Thay thế div bằng các thẻ semantic tương ứng: header, nav, main, section, article, footer.',
+        solution: '<header><h1>Bookstore</h1><nav><a href="#">Trang chủ</a></nav></header>\n<main><section><article><h2>Sách hay</h2></article></section></main>\n<footer>&copy; 2026</footer>',
+        check: (code, doc) => [
+          ['Có <header> và <nav>', !!doc.querySelector('header') && !!doc.querySelector('nav')],
+          ['Có duy nhất 1 <main>', doc.querySelectorAll('main').length === 1],
+          ['Có <section> và <article>', !!doc.querySelector('section') && !!doc.querySelector('article')],
+          ['Có <footer>', !!doc.querySelector('footer')],
+          ['Không dùng <div id="header">', !doc.querySelector('div#header')]
+        ]
+      },
+      {
+        title: 'Bài 5: Form đăng ký nhận tin',
+        desc: 'Tạo <form> có <label for="email"> gắn <input id="email" type="email" required>, <select>, checkbox required và <button type="submit">.',
+        starter: '<form>\n  <button type="submit">Đăng ký</button>\n</form>',
+        hint: 'Đảm bảo label có for="email" trùng khớp id="email" của input type="email" required.',
+        solution: '<form>\n  <label for="email">Email:</label>\n  <input id="email" type="email" required>\n  <select><option>Công nghệ</option></select>\n  <label><input type="checkbox" required> Đồng ý</label>\n  <button type="submit">Đăng ký</button>\n</form>',
+        check: (code, doc) => [
+          ['Có <form>', !!doc.querySelector('form')],
+          ['Có <label for="email"> & <input id="email" type="email" required>', !!doc.querySelector('label[for="email"]') && !!doc.querySelector('input#email[type="email"][required]')],
+          ['Có <select>', !!doc.querySelector('select')],
+          ['Có checkbox required', !!doc.querySelector('input[type="checkbox"][required]')],
+          ['Có <button type="submit">', !!doc.querySelector('button[type="submit"]')]
+        ]
+      }
+    ];
+
+    let curCh = 0;
+    const passedCh = new Set(loadLS('buoi1_ch_pass', []));
+    const chTabs = document.getElementById('challengeTabs');
+
+    function renderChTabs() {
+      chTabs.innerHTML = CHALLENGES.map((c, i) =>
+        `<button class="btn btn-sm ${i === curCh ? 'btn-primary' : ''} ${passedCh.has(i) ? 'btn-success' : ''}" onclick="openChallenge(${i})">${passedCh.has(i) ? '✓ ' : ''}Bài ${i + 1}</button>`
+      ).join('');
+      document.getElementById('challengeProgress').textContent = `Hoàn thành: ${passedCh.size} / ${CHALLENGES.length}`;
+    }
+
+    window.openChallenge = function(idx) {
+      curCh = idx;
+      const c = CHALLENGES[idx];
+      document.getElementById('chTitle').textContent = c.title;
+      document.getElementById('chDesc').textContent = c.desc;
+      document.getElementById('chEditor').value = c.starter;
+      document.getElementById('chPreview').srcdoc = c.starter;
+      document.getElementById('chResult').className = 'info-box';
+      document.getElementById('chResult').innerHTML = 'Bấm <strong>"Kiểm tra tự động"</strong> để xem kết quả chấm.';
+      renderChTabs();
+    };
+    openChallenge(0);
+
+    document.getElementById('chEditor').addEventListener('input', e => {
+      document.getElementById('chPreview').srcdoc = e.target.value;
+    });
+    document.getElementById('btnHintChallenge').addEventListener('click', () => {
+      showToast('Gợi ý: ' + CHALLENGES[curCh].hint, 'info');
+    });
+    document.getElementById('btnSolChallenge').addEventListener('click', () => {
+      document.getElementById('chEditor').value = CHALLENGES[curCh].solution;
+      document.getElementById('chPreview').srcdoc = CHALLENGES[curCh].solution;
+    });
+    document.getElementById('btnCheckChallenge').addEventListener('click', () => {
+      const code = document.getElementById('chEditor').value;
+      const doc = new DOMParser().parseFromString(code, 'text/html');
+      const checks = CHALLENGES[curCh].check(code, doc);
+      const allOk = checks.every(r => r[1]);
+      const resBox = document.getElementById('chResult');
+      resBox.className = 'info-box ' + (allOk ? 'success' : 'warning');
+      resBox.innerHTML = '<strong>' + (allOk ? '🎉 Tuyệt vời! Đạt tất cả tiêu chí!' : '⚠️ Chưa đạt đủ tiêu chí:') + '</strong><ul style="margin:0.4rem 0 0;padding-left:1.2rem;">' +
+        checks.map(([txt, ok]) => `<li>${ok ? '✅' : '❌'} ${txt}</li>`).join('') + '</ul>';
+      if (allOk) {
+        passedCh.add(curCh);
+        saveLS('buoi1_ch_pass', Array.from(passedCh));
+        playBeep(784, 0.25);
+        renderChTabs();
+      }
+    });
+
+    /* =========================================================
+       6. QUIZ (30 CÂU TRẮC NGHIỆM)
+       ========================================================= */
+    const QUIZ_BANK = [
+      // HTML-1 (15 câu)
+      { p:'html1', q:'HTML là viết tắt của cụm từ nào?', o:['HyperText Markup Language','HighText Machine Language','HyperLink Management Language','Home Tool Markup Language'], a:0, e:'HTML = HyperText Markup Language (ngôn ngữ đánh dấu siêu văn bản).' },
+      { p:'html1', q:'Trong bộ ba Web (HTML, CSS, JS), HTML đảm nhận vai trò gì?', o:['Xử lý logic tương tác','Dựng cấu trúc và nội dung','Trang trí màu sắc và bố cục','Quản lý cơ sở dữ liệu'], a:1, e:'HTML dựng cấu trúc & nội dung; CSS trang trí; JS xử lý hành vi/tương tác.' },
+      { p:'html1', q:'Phát biểu nào ĐÚNG về HTML?', o:['Là ngôn ngữ lập trình có vòng lặp for','Là ngôn ngữ đánh dấu (markup), không có logic điều khiển','Cần biên dịch ra file .exe','Chỉ chạy trên trình duyệt Chrome'], a:1, e:'HTML mô tả cấu trúc bằng các thẻ (tag), không phải ngôn ngữ lập trình.' },
+      { p:'html1', q:'Khi đọc file .html, trình duyệt dựng cây gì để hiển thị lên màn hình?', o:['AST','DOM (Document Object Model)','SQL Tree','Binary Tree'], a:1, e:'Trình duyệt đọc .html, dựng cây DOM rồi hiển thị lên màn hình.' },
+      { p:'html1', q:'Khai báo chuẩn HTML5 nào luôn đặt ở dòng đầu tiên của file?', o:['<html5>','<!DOCTYPE html>','<meta html5>','<head version="5">'], a:1, e:'<!DOCTYPE html> là khai báo chuẩn HTML5 bắt buộc ở dòng đầu tiên.' },
+      { p:'html1', q:'Thẻ nào giúp hiển thị đúng tiếng Việt có dấu?', o:['<meta name="lang" content="vi">','<meta charset="UTF-8">','<title utf-8>','<font vn>'], a:1, e:'<meta charset="UTF-8"> đảm bảo mã hóa ký tự tiếng Việt chuẩn xác.' },
+      { p:'html1', q:'Thẻ nào bắt buộc để trang web responsive trên thiết bị di động?', o:['<meta name="mobile">','<meta name="viewport" content="width=device-width, initial-scale=1.0">','<meta charset="mobile">','<responsive>'], a:1, e:'meta viewport giúp trình duyệt di động hiển thị đúng tỷ lệ màn hình.' },
+      { p:'html1', q:'Nội dung hiển thị trực tiếp cho người dùng được đặt trong thẻ nào?', o:['<head>','<title>','<body>','<meta>'], a:2, e:'<body> chứa toàn bộ nội dung hiển thị; <head> chỉ chứa metadata.' },
+      { p:'html1', q:'Extension VS Code nào giúp tự động reload trình duyệt mỗi khi lưu file?', o:['Prettier','Live Server','GitLens','ESLint'], a:1, e:'Live Server (slide 5) tự động reload trình duyệt mỗi khi lưu file.' },
+      { p:'html1', q:'Theo chuẩn SEO, mỗi trang web nên có bao nhiêu thẻ <h1>?', o:['Càng nhiều càng tốt','Chỉ nên có 1 thẻ <h1>','Không nên dùng <h1>','Tối thiểu 3 thẻ <h1>'], a:1, e:'<h1> là tiêu đề chính quan trọng nhất, mỗi trang nên có duy nhất 1 thẻ.' },
+      { p:'html1', q:'Khi liệt kê các bước hướng dẫn theo trình tự, nên dùng thẻ nào?', o:['<ul>','<ol>','<p>','<hr>'], a:1, e:'<ol> (Ordered List) dùng cho danh sách có thứ tự/trình tự quan trọng.' },
+      { p:'html1', q:'Thuộc tính nào của thẻ <a> giúp mở liên kết trong tab mới?', o:['open="new"','target="_blank"','href="_new"','rel="tab"'], a:1, e:'target="_blank" mở liên kết sang tab mới (nên kèm rel="noopener noreferrer").' },
+      { p:'html1', q:'Thuộc tính alt của thẻ <img> có tác dụng gì?', o:['Tăng tốc độ mạng','Hỗ trợ SEO và accessibility (người khiếm thị)','Đổi kích thước ảnh','Tạo viền cho ảnh'], a:1, e:'alt hiển thị văn bản thay thế khi ảnh lỗi, giúp SEO và trình đọc màn hình.' },
+      { p:'html1', q:'Trong bảng <table>, thẻ nào đại diện cho ô tiêu đề?', o:['<tr>','<td>','<th>','<tc>'], a:2, e:'<th> là ô tiêu đề (table header), <td> là ô dữ liệu, <tr> là dòng.' },
+      { p:'html1', q:'HTML entity nào dùng để hiển thị ký tự bản quyền ©?', o:['&amp;','&lt;','&copy;','&nbsp;'], a:2, e:'&copy; hiển thị ký tự bản quyền ©.' },
+      // HTML-2 (15 câu)
+      { p:'html2', q:'Lợi ích chính của Semantic HTML5 so với dùng <div> cho mọi thứ là gì?', o:['Chạy nhanh gấp 10 lần','Mô tả rõ vai trò nội dung, tốt cho SEO & accessibility','Không cần viết CSS','Tự động tạo database'], a:1, e:'Semantic HTML5 giúp Google và screen reader hiểu rõ cấu trúc trang.' },
+      { p:'html2', q:'Thẻ <main> được khuyến nghị xuất hiện bao nhiêu lần trên mỗi trang?', o:['Không giới hạn','Chỉ 1 lần','2 lần','3 lần'], a:1, e:'<main> chứa nội dung chính duy nhất, chỉ xuất hiện 1 lần/trang.' },
+      { p:'html2', q:'Thẻ nào thường dùng để chứa menu điều hướng chính?', o:['<nav>','<aside>','<footer>','<mark>'], a:0, e:'<nav> bao bọc các liên kết điều hướng chính.' },
+      { p:'html2', q:'Để biểu diễn một cuốn sách hoặc bài viết độc lập, nên dùng thẻ nào?', o:['<article>','<aside>','<br>','<span>'], a:0, e:'<article> đại diện cho nội dung độc lập (bài viết, tin tức, sản phẩm).' },
+      { p:'html2', q:'Thẻ <aside> phù hợp nhất với nội dung nào sau đây?', o:['Logo đầu trang','Thông tin bản quyền cuối trang','Sidebar / sách bán chạy / quảng cáo phụ','Menu chính'], a:2, e:'<aside> dùng cho nội dung phụ bên lề như sidebar hoặc sách bán chạy.' },
+      { p:'html2', q:'Thẻ <footer> thường chứa thông tin gì?', o:['Bản quyền, liên hệ cuối trang','Tiêu đề h1 lớn nhất','Form đăng nhập bắt buộc','Chỉ chứa hình ảnh'], a:0, e:'<footer> chứa thông tin cuối trang như bản quyền © 2026 và liên hệ.' },
+      { p:'html2', q:'Làm thế nào để liên kết thẻ <label> với thẻ <input>?', o:['Trùng thuộc tính name','Thuộc tính for của <label> trùng với id của <input>','Trùng thuộc tính class','Đặt cách nhau 1 dòng'], a:1, e:'<label for="email"> gắn với <input id="email">.' },
+      { p:'html2', q:'Loại input nào tự động kiểm tra định dạng địa chỉ email?', o:['type="text"','type="mail"','type="email"','type="address"'], a:2, e:'type="email" kích hoạt kiểm tra định dạng email tự động của HTML5.' },
+      { p:'html2', q:'Loại input nào ẩn các ký tự khi người dùng gõ mật khẩu?', o:['type="hidden"','type="secret"','type="password"','type="mask"'], a:2, e:'type="password" ẩn ký tự nhập thành dấu chấm/hoa thị.' },
+      { p:'html2', q:'Khi muốn người dùng CHỈ chọn 1 trong nhiều tùy chọn (vd: Giới tính), dùng loại nào?', o:['checkbox','radio','text','range'], a:1, e:'radio (cùng thuộc tính name) chỉ cho phép chọn 1 tùy chọn.' },
+      { p:'html2', q:'Thuộc tính nào bắt buộc người dùng phải nhập trước khi submit form mà chưa cần JS?', o:['validate','must','required','checked'], a:2, e:'required kích hoạt kiểm tra bắt buộc (native HTML5 validation).' },
+      { p:'html2', q:'Thẻ nào dùng để tạo danh sách thả xuống (dropdown)?', o:['<dropdown>','<select> và <option>','<list>','<textarea>'], a:1, e:'<select> chứa các <option> tạo menu thả xuống.' },
+      { p:'html2', q:'Thẻ nào dùng để nhập đoạn văn bản dài nhiều dòng trong form?', o:['<input type="long">','<textarea>','<p>','<select>'], a:1, e:'<textarea> cho phép nhập nội dung nhiều dòng.' },
+      { p:'html2', q:'Thuộc tính nào của <video> và <audio> hiển thị nút Play/Pause/Âm lượng?', o:['play','controls','ui','buttons'], a:1, e:'controls hiển thị thanh điều khiển mặc định cho video/audio.' },
+      { p:'html2', q:'Thẻ nào dùng để nhúng trang web khác như YouTube hoặc Google Maps?', o:['<embed-page>','<iframe>','<section>','<link>'], a:1, e:'<iframe> nhúng nội dung từ nguồn khác (nên có thuộc tính title).' }
+    ];
+
+    let activeQs = [];
+    let userAns = {};
+    let quizSubmitted = false;
+    let quizTimerInt = null;
+    let quizSeconds = 15 * 60;
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function startQuiz() {
+      const scope = document.getElementById('quizScope').value;
+      const shQ = document.getElementById('chkShuffleQ').checked;
+      const shOpt = document.getElementById('chkShuffleOpt').checked;
+      let pool = QUIZ_BANK.filter(q => scope === 'all' || q.p === scope);
+      if (shQ) pool = shuffle(pool);
+      activeQs = pool.map(q => {
+        const opts = q.o.map((txt, idx) => ({ txt, isRight: idx === q.a }));
+        const finalOpts = shOpt ? shuffle(opts) : opts;
+        return { q: q.q, p: q.p, e: q.e, opts: finalOpts, rightIdx: finalOpts.findIndex(o => o.isRight) };
+      });
+      userAns = {};
+      quizSubmitted = false;
+      document.getElementById('quizSetup').style.display = 'none';
+      document.getElementById('quizRunWrap').style.display = 'block';
+      document.getElementById('quizScoreCard').style.display = 'none';
+      renderQuiz();
+
+      clearInterval(quizTimerInt);
+      if (document.getElementById('quizMode').value === 'exam') {
+        quizSeconds = 15 * 60;
+        updateQuizTimer();
+        quizTimerInt = setInterval(() => {
+          quizSeconds--;
+          updateQuizTimer();
+          if (quizSeconds <= 0) { clearInterval(quizTimerInt); submitQuiz(); }
+        }, 1000);
+      } else {
+        document.getElementById('quizTimerBadge').textContent = '📖 Chế độ Luyện tập';
+      }
+    }
+
+    function updateQuizTimer() {
+      const m = String(Math.floor(Math.max(0, quizSeconds) / 60)).padStart(2, '0');
+      const s = String(Math.max(0, quizSeconds) % 60).padStart(2, '0');
+      const badge = document.getElementById('quizTimerBadge');
+      badge.textContent = `⏱️ ${m}:${s}`;
+      badge.className = 'pill ' + (quizSeconds <= 120 ? 'pill-danger' : 'pill-warning');
+    }
+
+    function renderQuiz() {
+      const mode = document.getElementById('quizMode').value;
+      const done = Object.keys(userAns).length;
+      document.getElementById('quizProgressText').textContent = `Đã làm: ${done}/${activeQs.length}`;
+
+      document.getElementById('qNavGrid').innerHTML = activeQs.map((q, i) => {
+        let cls = 'q-dot';
+        if (userAns[i] !== undefined) cls += ' answered';
+        if (quizSubmitted) cls += userAns[i] === q.rightIdx ? ' correct' : ' wrong';
+        return `<button class="${cls}" onclick="document.getElementById('qcard-${i}').scrollIntoView({behavior:'smooth',block:'center'})">${i + 1}</button>`;
+      }).join('');
+
+      document.getElementById('quizQuestionsList').innerHTML = activeQs.map((q, i) => {
+        const picked = userAns[i];
+        const showExp = quizSubmitted || (mode === 'practice' && picked !== undefined);
+        return `
+          <div class="section-card" id="qcard-${i}">
+            <div style="display:flex;justify-content:space-between;gap:0.5rem;margin-bottom:0.55rem;">
+              <strong>Câu ${i + 1}: ${q.q}</strong>
+              <span class="pill">${q.p.toUpperCase()}</span>
+            </div>
+            ${q.opts.map((opt, oi) => {
+              let cls = 'opt-label';
+              if (picked === oi) cls += ' selected';
+              if (showExp) {
+                if (oi === q.rightIdx) cls += ' is-correct';
+                else if (picked === oi && oi !== q.rightIdx) cls += ' is-wrong';
+              }
+              const letter = ['A', 'B', 'C', 'D'][oi];
+              return `<label class="${cls}"><input type="radio" name="q_${i}" ${picked === oi ? 'checked' : ''} ${quizSubmitted ? 'disabled' : ''} onchange="pickAns(${i}, ${oi})"><span><strong>${letter}.</strong> ${opt.txt.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</span></label>`;
+            }).join('')}
+            ${showExp ? `<div class="info-box ${picked === q.rightIdx ? 'success' : 'warning'}" style="margin-bottom:0;"><strong>Giải thích:</strong> ${q.e}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.pickAns = function(qi, oi) {
+      if (quizSubmitted) return;
+      userAns[qi] = oi;
+      renderQuiz();
+    };
+
+    function submitQuiz() {
+      if (quizSubmitted) return;
+      quizSubmitted = true;
+      clearInterval(quizTimerInt);
+      let correct = 0, wrong = 0, empty = 0;
+      activeQs.forEach((q, i) => {
+        if (userAns[i] === undefined) empty++;
+        else if (userAns[i] === q.rightIdx) correct++;
+        else wrong++;
+      });
+      const score10 = ((correct / activeQs.length) * 10).toFixed(2);
+      const s = parseFloat(score10);
+      let grade = 'F (Yếu)', gpa = '0.0';
+      if (s >= 9.0) { grade = 'A (Xuất sắc)'; gpa = '4.0'; }
+      else if (s >= 8.0) { grade = 'B+ (Giỏi)'; gpa = '3.5'; }
+      else if (s >= 7.0) { grade = 'B (Khá)'; gpa = '3.0'; }
+      else if (s >= 6.5) { grade = 'C+ (TB Khá)'; gpa = '2.5'; }
+      else if (s >= 5.5) { grade = 'C (Trung bình)'; gpa = '2.0'; }
+      else if (s >= 5.0) { grade = 'D+ (TB Yếu)'; gpa = '1.5'; }
+      else if (s >= 4.0) { grade = 'D (Yếu)'; gpa = '1.0'; }
+
+      const name = document.getElementById('stuName').value || 'Chưa nhập tên';
+      const sid = document.getElementById('stuId').value || '---';
+      const cls = document.getElementById('stuClass').value || '---';
+      const sc = document.getElementById('quizScoreCard');
+      sc.style.display = 'block';
+      sc.innerHTML = `
+        <h2 style="margin-top:0;">🎓 Phiếu kết quả bài kiểm tra</h2>
+        <p style="margin:0.2rem 0;"><strong>Sinh viên:</strong> ${name} | <strong>MSSV:</strong> ${sid} | <strong>Lớp:</strong> ${cls}</p>
+        <div class="grid-3" style="margin:0.9rem 0;">
+          <div class="info-box success" style="margin:0;text-align:center;"><div style="font-size:1.8rem;font-weight:900;">${score10} / 10</div><div>Thang 4: <strong>${gpa}</strong> • ${grade}</div></div>
+          <div class="info-box" style="margin:0;text-align:center;"><div style="font-size:1.5rem;font-weight:800;">✅ ${correct} | ❌ ${wrong}</div><div>Bỏ trống: ${empty}</div></div>
+          <div class="info-box" style="margin:0;display:flex;flex-direction:column;gap:0.4rem;justify-content:center;">
+            <button class="btn btn-sm btn-primary no-print" onclick="window.print()">🖨️ In phiếu điểm (PDF)</button>
+            <button class="btn btn-sm no-print" onclick="exportCSV(${score10}, '${grade}')">📊 Xuất CSV (Excel)</button>
+          </div>
+        </div>
+      `;
+      playBeep(s >= 5 ? 784 : 330, 0.3);
+      renderQuiz();
+      sc.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    window.exportCSV = function(score10, grade) {
+      const name = document.getElementById('stuName').value || 'SinhVien';
+      const sid = document.getElementById('stuId').value || '';
+      const cls = document.getElementById('stuClass').value || '';
+      const csv = '\uFEFFHọ tên,MSSV,Lớp,Điểm thang 10,Xếp loại\n' + `"${name}","${sid}","${cls}","${score10}","${grade}"\n`;
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'ket-qua-html1.csv';
+      a.click();
+    };
+
+    document.getElementById('btnStartQuiz').addEventListener('click', startQuiz);
+    document.getElementById('btnSubmitQuiz').addEventListener('click', submitQuiz);
+    document.getElementById('btnRestartQuiz').addEventListener('click', () => {
+      clearInterval(quizTimerInt);
+      document.getElementById('quizRunWrap').style.display = 'none';
+      document.getElementById('quizSetup').style.display = 'block';
+    });
+  </script>
+</body>
+</html>
+```

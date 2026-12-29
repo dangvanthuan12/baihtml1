@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buổi 03 — CSS Basic (Kèm Live Demo)</title>
+<style>
+  /* ========== RESET & BASE ========== */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --primary: #1E2761;
+    --primary-light: #4338CA;
+    --accent: #0E7490;
+    --bg: #F8FAFC;
+    --surface: #FFFFFF;
+    --border: #E2E8F0;
+    --text: #1E293B;
+    --muted: #64748B;
+    --success: #16A34A;
+    --warning: #D97706;
+    --danger: #DC2626;
+    --radius: 12px;
+    --shadow: 0 2px 8px rgba(30,39,97,.08);
+  }
+
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 24px;
+  }
+
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  /* ========== HEADER ========== */
+  header {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: #fff;
+    padding: 40px 32px;
+    border-radius: var(--radius);
+    margin-bottom: 32px;
+    box-shadow: var(--shadow);
+  }
+  header h1 { font-size: 2rem; margin-bottom: 8px; }
+  header p { opacity: .9; }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,.2);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: .85rem;
+    margin-top: 12px;
+  }
+
+  /* ========== SECTION ========== */
+  section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+  }
+  section h2 {
+    font-size: 1.4rem;
+    color: var(--primary);
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--border);
+  }
+  section h3 {
+    font-size: 1.1rem;
+    color: var(--accent);
+    margin: 20px 0 10px;
+  }
+
+  /* ========== CODE ========== */
+  pre {
+    background: #0F172A;
+    color: #E2E8F0;
+    padding: 16px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: .88rem;
+    line-height: 1.5;
+    margin: 12px 0;
+  }
+  code { font-family: 'Consolas', 'Courier New', monospace; }
+  :not(pre) > code {
+    background: #EEF2FF;
+    color: var(--primary);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: .9em;
+  }
+
+  /* ========== TABLE ========== */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: .92rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+    text-align: left;
+  }
+  th { background: #EEF2FF; color: var(--primary); font-weight: 600; }
+  tr:nth-child(even) td { background: #F8FAFC; }
+
+  /* ========== DEMO BOX ========== */
+  .demo {
+    border: 2px dashed var(--primary-light);
+    border-radius: 8px;
+    padding: 20px;
+    margin: 16px 0;
+    background: #F5F7FF;
+  }
+  .demo-label {
+    display: inline-block;
+    background: var(--primary-light);
+    color: #fff;
+    font-size: .75rem;
+    padding: 2px 10px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+  }
+
+  /* ========== DEMO: BOX MODEL ========== */
+  .box-model-demo {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .bm-box {
+    background: #FEF3C7;
+    border: 8px solid #F59E0B;
+    padding: 20px;
+    margin: 12px;
+    text-align: center;
+    font-weight: 600;
+    color: #92400E;
+  }
+  .bm-label {
+    font-size: .8rem;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+
+  /* ========== DEMO: SELECTOR ========== */
+  .selector-demo ul { list-style: none; padding-left: 0; }
+  .selector-demo ul > li {
+    padding: 8px 12px;
+    margin: 4px 0;
+    background: #EEF2FF;
+    border-radius: 6px;
+  }
+  .selector-demo ul > li:hover {
+    background: var(--primary-light);
+    color: #fff;
+    cursor: pointer;
+  }
+
+  /* ========== DEMO: BOOK CARD ========== */
+  .book-card {
+    width: 220px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    margin: 12px;
+    background: #fff;
+    border-radius: 10px;
+    text-align: center;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .book-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(30,39,97,.15);
+  }
+  .book-card .thumb {
+    width: 100%;
+    height: 120px;
+    background: linear-gradient(135deg, #C7D2FE, #A5B4FC);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    margin-bottom: 12px;
+  }
+  .book-card h4 { font-size: 1rem; margin-bottom: 4px; }
+  .book-card .price {
+    color: var(--danger);
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+
+  /* ========== DEMO: SPECIFICITY ========== */
+  .spec-demo p {
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin: 6px 0;
+    background: #F1F5F9;
+  }
+  /* Element: thấp */
+  .spec-demo p { color: #64748B; }
+  /* Class: trung bình */
+  .spec-demo p.spec-class { color: #2563EB; font-weight: 600; }
+  /* ID: cao */
+  .spec-demo p#spec-id { color: #DC2626; font-weight: 700; }
+  /* Inline style (ở HTML) */
+
+  /* ========== DEMO: VARIABLES ========== */
+  .theme-demo {
+    padding: 20px;
+    border-radius: 8px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+  }
+  .theme-demo h4 { color: var(--primary); margin-bottom: 8px; }
+  .theme-demo button {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: .9rem;
+  }
+  .theme-demo button:hover { background: var(--primary-light); }
+
+  /* ========== UTILS ========== */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .note {
+    background: #FEF3C7;
+    border-left: 4px solid #F59E0B;
+    padding: 12px 16px;
+    border-radius: 0 6px 6px 0;
+    margin: 12px 0;
+    font-size: .92rem;
+  }
+  .note strong { color: #92400E; }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: .85rem;
+    margin-top: 32px;
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 12px; }
+    section { padding: 18px; }
+    header { padding: 24px 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ========== HEADER ========== -->
+  <header>
+    <h1>🎨 CSS — The Basic</h1>
+    <p>Cách CSS hoạt động, Box Model và các thuộc tính cơ bản</p>
+    <span class="badge">Buổi 03 · HTML &amp; CSS</span>
+  </header>
+
+  <!-- ========== 1. NHẬP MÔN CSS ========== -->
+  <section>
+    <h2>1. Nhập môn CSS</h2>
+    <p>CSS (Cascading Style Sheets) là ngôn ngữ tạo kiểu cho HTML.</p>
+
+    <h3>3 cách nhúng CSS vào HTML</h3>
+    <table>
+      <tr><th>Cách</th><th>Vị trí</th><th>Khi nào dùng</th></tr>
+      <tr><td><strong>Inline CSS</strong></td><td>Thuộc tính <code>style</code> của thẻ</td><td>Test nhanh, không dùng trong dự án thật</td></tr>
+      <tr><td><strong>Internal CSS</strong></td><td>Thẻ <code>&lt;style&gt;</code> trong <code>&lt;head&gt;</code></td><td>Trang đơn giản, ít file</td></tr>
+      <tr><td><strong>External CSS</strong></td><td>File <code>.css</code> riêng, link bằng <code>&lt;link&gt;</code></td><td>Chuẩn cho dự án thực tế</td></tr>
+    </table>
+
+    <pre><code>&lt;!-- Inline --&gt;
+&lt;p style="color: red;"&gt;Hello&lt;/p&gt;
+
+&lt;!-- Internal --&gt;
+&lt;style&gt; p { color: #333; } &lt;/style&gt;
+
+&lt;!-- External --&gt;
+&lt;link rel="stylesheet" href="style.css"&gt;</code></pre>
+
+    <div class="demo">
+      <span class="demo-label">Live Demo</span>
+      <p style="color: #DC2626; font-weight: 600;">Đây là Inline CSS — màu đỏ trực tiếp trên thẻ.</p>
+      <p style="color: #2563EB;">Đây là đoạn văn được style bởi CSS trong trang (Internal).</p>
+    </div>
+
+    <h3>Selector cơ bản</h3>
+    <pre><code>/* Theo thẻ */
+p { color: #333333; }
+
+/* Theo class — dùng nhiều lần */
+.book-card { border: 1px solid #ccc; }
+
+/* Theo id — chỉ dùng 1 lần/trang */
+#main-header { background-color: #1E2761; }
+
+/* Nhóm nhiều selector */
+h1, h2, h3 { font-family: Arial, sans-serif; }</code></pre>
+
+    <div class="demo selector-demo">
+      <span class="demo-label">Live Demo — Hover vào từng dòng</span>
+      <ul>
+        <li>Phần tử <code>li</code> con trực tiếp của <code>ul</code></li>
+        <li>Hover để đổi màu nền</li>
+        <li>Dùng selector <code>ul &gt; li</code></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========== 2. BOX MODEL ========== -->
+  <section>
+    <h2>2. Box Model &amp; Thuộc tính cơ bản</h2>
+    <p>Mọi phần tử HTML đều là 1 chiếc "hộp" với <strong>content → padding → border → margin</strong>.</p>
+
+    <div class="demo">
+      <span class="demo-label">Live Demo — Box Model</span>
+      <div class="box-model-demo">
+        <div class="bm-box">Content
+          <div class="bm-label">padding: 20px · border: 8px · margin: 12px</div>
+        </div>
+        <div class="bm-box">Content</div>
+      </div>
+    </div>
+
+    <h3>box-sizing: border-box</h3>
+    <pre><code>* { box-sizing: border-box; }
+
+.book-card {
+  width: 220px;
+  padding: 16px;
+  border: 1px solid #E2E8F0;
+  margin: 12px;
+  background-color: #FFFFFF;
+}</code></pre>
+    <div class="note">
+      <strong>Ghi nhớ:</strong> Luôn đặt <code>box-sizing: border-box</code> ở đầu file CSS (selector <code>*</code>) để padding + border không làm phình kích thước tổng.
+    </div>
+
+    <h3>Thuộc tính cơ bản thường dùng</h3>
+    <table>
+      <tr><th>Thuộc tính</th><th>Chức năng</th><th>Ví dụ</th></tr>
+      <tr><td><code>color</code></td><td>Màu chữ</td><td><code>color: #1E2761;</code></td></tr>
+      <tr><td><code>background-color</code></td><td>Màu nền</td><td><code>background-color: #EEF2FF;</code></td></tr>
+      <tr><td><code>font-family</code></td><td>Font chữ</td><td><code>font-family: Arial, sans-serif;</code></td></tr>
+      <tr><td><code>font-size</code></td><td>Cỡ chữ</td><td><code>font-size: 16px;</code></td></tr>
+      <tr><td><code>text-align</code></td><td>Căn lề văn bản</td><td><code>text-align: center;</code></td></tr>
+      <tr><td><code>line-height</code></td><td>Khoảng cách dòng</td><td><code>line-height: 1.5;</code></td></tr>
+    </table>
+
+    <h3>Thực hành: Card sản phẩm sách</h3>
+    <div class="demo">
+      <span class="demo-label">Live Demo — .book-card</span>
+      <div style="display:flex; flex-wrap:wrap;">
+        <div class="book-card">
+          <div class="thumb">📘</div>
+          <h4>JavaScript hiện đại</h4>
+          <div class="price">180.000đ</div>
+        </div>
+        <div class="book-card">
+          <div class="thumb">📗</div>
+          <h4>HTML &amp; CSS</h4>
+          <div class="price">150.000đ</div>
+        </div>
+        <div class="book-card">
+          <div class="thumb">📙</div>
+          <h4>React cơ bản</h4>
+          <div class="price">220.000đ</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="note">
+      <strong>Bài tập về nhà:</strong> Style toàn bộ trang Bookstore bằng external CSS; card hiển thị sách với border, box-shadow, màu nền hợp lý.
+    </div>
+  </section>
+
+  <!-- ========== 3. SELECTOR NÂNG CAO ========== -->
+  <section>
+    <h2>3. Selector nâng cao</h2>
+    <p>Chọn phần tử chính xác hơn mà không cần thêm class.</p>
+
+    <h3>Combinator</h3>
+    <table>
+      <tr><th>Combinator</th><th>Ý nghĩa</th><th>Ví dụ</th></tr>
+      <tr><td><code>A B</code></td><td>Descendant — con cháu</td><td><code>nav li</code></td></tr>
+      <tr><td><code>A &gt; B</code></td><td>Child — con trực tiếp</td><td><code>ul &gt; li</code></td></tr>
+      <tr><td><code>A + B</code></td><td>Adjacent sibling — kế tiếp</td><td><code>h2 + p</code></td></tr>
+      <tr><td><code>A ~ B</code></td><td>General sibling — mọi em sau</td><td><code>h2 ~ p</code></td></tr>
+    </table>
+
+    <h3>Attribute &amp; Pseudo-class/element</h3>
+    <pre><code>/* Attribute selector */
+input[type="text"] { border: 1px solid #ccc; }
+input[required] { border-color: #DC2626; }
+
+/* Pseudo-class */
+button:hover { background: #4338CA; }
+button:focus { outline: 2px solid #4338CA; }
+tr:nth-child(even) { background: #EEF2FF; }
+
+/* Pseudo-element */
+.book-card::before { content: "📖 "; }
+.book-card::after { content: " ★"; color: #F59E0B; }</code></pre>
+
+    <div class="demo">
+      <span class="demo-label">Live Demo — Zebra table với :nth-child(even)</span>
+      <table>
+        <tr><th>Sách</th><th>Giá</th></tr>
+        <tr><td>JavaScript hiện đại</td><td>180.000đ</td></tr>
+        <tr><td>HTML &amp; CSS</td><td>150.000đ</td></tr>
+        <tr><td>React cơ bản</td><td>220.000đ</td></tr>
+        <tr><td>Node.js thực chiến</td><td>200.000đ</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ========== 4. CASCADE & SPECIFICITY ========== -->
+  <section>
+    <h2>4. Cascade, Specificity &amp; Units</h2>
+    <p>Vì sao đôi khi CSS "không ăn" — và cách khắc phục.</p>
+
+    <h3>Thứ tự ưu tiên (Specificity)</h3>
+    <table>
+      <tr><th>Loại selector</th><th>Ví dụ</th><th>Mức ưu tiên</th></tr>
+      <tr><td>Element / thẻ</td><td><code>p, div, h1</code></td><td>Thấp</td></tr>
+      <tr><td>Class</td><td><code>.book-card</code></td><td>Trung bình</td></tr>
+      <tr><td>ID</td><td><code>#main-header</code></td><td>Cao</td></tr>
+      <tr><td>Inline style</td><td><code>style="..."</code></td><td>Rất cao</td></tr>
+      <tr><td><code>!important</code></td><td><code>color: red !important;</code></td><td>Cao nhất (nên tránh)</td></tr>
+    </table>
+
+    <div class="demo spec-demo">
+      <span class="demo-label">Live Demo — Specificity (xem màu từng dòng)</span>
+      <p>Dòng 1: chỉ có selector element <code>p</code> → màu xám</p>
+      <p class="spec-class">Dòng 2: có thêm class <code>.spec-class</code> → màu xanh dương</p>
+      <p id="spec-id">Dòng 3: có ID <code>#spec-id</code> → màu đỏ (thắng class)</p>
+      <p id="spec-id" style="color: #16A34A; font-weight: 700;">Dòng 4: inline style → màu xanh lá (thắng ID)</p>
+    </div>
+
+    <h3>Đơn vị đo phổ biến</h3>
+    <table>
+      <tr><th>Đơn vị</th><th>Ý nghĩa</th></tr>
+      <tr><td><code>px</code></td><td>Cố định</td></tr>
+      <tr><td><code>%</code></td><td>Theo phần tử cha</td></tr>
+      <tr><td><code>em</code></td><td>Theo font-size phần tử cha</td></tr>
+      <tr><td><code>rem</code></td><td>Theo font-size gốc <code>html</code></td></tr>
+      <tr><td><code>vw / vh</code></td><td>Theo khung nhìn (viewport)</td></tr>
+    </table>
+
+    <h3>CSS Variables (--var)</h3>
+    <pre><code>:root {
+  --primary-color: #1E2761;
+}
+
+button {
+  background: var(--primary-color);
+}</code></pre>
+
+    <div class="demo">
+      <span class="demo-label">Live Demo — CSS Variables</span>
+      <div class="theme-demo">
+        <h4>Theme màu bằng biến</h4>
+        <p>Thay đổi giá trị <code>--primary-color</code> ở <code>:root</code> là toàn bộ nút, tiêu đề đổi màu theo.</p>
+        <button onclick="document.documentElement.style.setProperty('--primary', '#0E7490'); document.documentElement.style.setProperty('--primary-light', '#0891B2');">
+          Đổi theme sang Teal
+        </button>
+        <button onclick="document.documentElement.style.setProperty('--primary', '#1E2761'); document.documentElement.style.setProperty('--primary-light', '#4338CA');">
+          Reset về Indigo
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 5. THỰC HÀNH TỔNG HỢP ========== -->
+  <section>
+    <h2>5. Thực hành tổng hợp</h2>
+    <div class="grid-2">
+      <div>
+        <h3>Bài tập lớp</h3>
+        <ul style="padding-left: 20px;">
+          <li>Tạo class <code>.book-card</code> áp dụng box model: width, padding, border, margin</li>
+          <li>Style ảnh sách, tên sách (font-size, font-weight), giá (color nổi bật)</li>
+          <li>Dùng <code>background-color</code> làm nổi khối card so với nền trang</li>
+          <li>Căn giữa nội dung bằng <code>text-align</code> khi phù hợp</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Bài tập về nhà</h3>
+        <ul style="padding-left: 20px;">
+          <li>Style toàn bộ trang Bookstore đã dựng ở buổi 1–2 bằng CSS thuần (external CSS)</li>
+          <li>Card hiển thị sách: border, <code>box-shadow</code>, màu nền hợp lý</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note">
+      <strong>Ghi nhớ:</strong> Luôn đặt <code>box-sizing: border-box</code> ở đầu file CSS (selector <code>*</code>) trước khi style các phần tử khác.
+    </div>
+  </section>
+
+  <footer>
+    Industrial University of Ho Chi Minh City · Buổi 03 — CSS Basic · Trang demo tương tác
+  </footer>
+</div>
+</body>
+</html>
